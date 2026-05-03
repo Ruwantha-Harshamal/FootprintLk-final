@@ -268,7 +268,7 @@ class OSINTAnalyzeResponse(BaseModel):
                         "profile_url": "https://instagram.com/samanthasamantha_fake"
                     }
                 ],
-                "platforms_scanned": ["facebook", "instagram"],
+                "platforms_scanned": ["facebook", "instagram", "linkedin"],
                 "total_profiles_found": 5,
                 "processing_time_ms": 12345.67,
                 "scan_type": "deep",

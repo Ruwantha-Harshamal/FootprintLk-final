@@ -27,6 +27,8 @@ class FacebookCollector(BaseCollector):
     """Facebook profile data collector with native search support."""
     
     SEARCH_URL = "https://www.facebook.com/search/people/?q={query}"
+    TOP_SEARCH_URL = "https://www.facebook.com/search/top/?q={query}"
+    MBASIC_SEARCH_URL = "https://mbasic.facebook.com/search/people/?q={query}"
 
     def __init__(self, session_manager=None, user_agent=None, proxy=None):
         super().__init__(session_manager=session_manager, user_agent=user_agent, proxy=proxy)
@@ -35,6 +37,233 @@ class FacebookCollector(BaseCollector):
     def get_platform_name(self) -> str:
         """Get platform name."""
         return "facebook"
+
+    async def _settle_search_page(self) -> None:
+        """Wait for Facebook's async search UI to render."""
+        try:
+            await self.page.wait_for_load_state("networkidle", timeout=20000)
+        except Exception:
+            pass
+
+        await asyncio.sleep(3)
+
+        for _ in range(2):
+            await self.page.evaluate("window.scrollBy(0, 600)")
+            await asyncio.sleep(2)
+
+        try:
+            await self.page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
+
+        await asyncio.sleep(3)
+
+    async def _get_search_dom_stats(self) -> Dict[str, int]:
+        """Collect small DOM diagnostics for search result pages."""
+        return await self.page.evaluate("""
+            () => ({
+                articles: document.querySelectorAll('[role="article"]').length,
+                listitems: document.querySelectorAll('[role="listitem"]').length,
+                fbcdn_imgs: document.querySelectorAll('img[src*="fbcdn.net"]').length,
+                all_imgs: document.querySelectorAll('img[src]').length,
+                data_src_imgs: document.querySelectorAll('img[data-src]').length,
+                bg_fbcdn: Array.from(document.querySelectorAll('[style*="fbcdn"]')).length,
+                fb_links: document.querySelectorAll('a[href*="facebook.com"], a[href^="/"]').length,
+            })
+        """)
+
+    async def _get_page_text_preview(self) -> Dict[str, str]:
+        """Capture a short text preview to spot blocked or challenge pages."""
+        preview = await self.page.evaluate("""
+            () => {
+                const title = (document.title || '').trim();
+                const bodyText = (document.body?.innerText || '')
+                    .replace(/\\s+/g, ' ')
+                    .trim()
+                    .slice(0, 600);
+                return { title, bodyText };
+            }
+        """)
+        return preview or {"title": "", "bodyText": ""}
+
+    async def _extract_live_search_profiles(self, max_results: int) -> List[Dict[str, Any]]:
+        """Extract candidate Facebook profile cards from the current page DOM."""
+        return await self.page.evaluate(f"""
+            () => {{
+                const excluded = [
+                    '/search/', '/groups/', '/pages/', '/photo', '/watch/',
+                    '/marketplace/', '/gaming/', '/events/', '/notifications',
+                    '/messages/', '/friends/', '/settings/', '/help/', '/ads/',
+                    '/center', '/about/', '/privacy/', '/terms', '/careers/',
+                    '/developers', '/login', '/signup', '/recover/',
+                    '/checkpoint', '/ajax/', '/sharer/', '/dialog/', '/api/'
+                ];
+
+                function resolveHref(href) {{
+                    if (!href) return null;
+                    if (href.startsWith('/') && !href.startsWith('//')) {{
+                        return 'https://www.facebook.com' + href;
+                    }}
+                    if (href.includes('facebook.com/')) return href;
+                    return null;
+                }}
+
+                function normalizeUrl(href) {{
+                    const idMatch = href.match(/profile\\.php\\?id=(\\d+)/);
+                    if (idMatch) return 'https://www.facebook.com/profile.php?id=' + idMatch[1];
+                    return href.split('?')[0].replace(/\\/$/, '');
+                }}
+
+                function isExcluded(url) {{
+                    return excluded.some(ex => url.includes(ex));
+                }}
+
+                function textFromLink(link) {{
+                    const direct = (link.innerText || link.textContent || '').trim();
+                    if (direct) return direct;
+
+                    const aria = (link.getAttribute('aria-label') || '').trim();
+                    if (aria) return aria;
+
+                    const nested = Array.from(link.querySelectorAll('span'))
+                        .map(el => (el.textContent || '').trim())
+                        .find(Boolean);
+                    return nested || '';
+                }}
+
+                function findProfilePic(container) {{
+                    const all = container.querySelectorAll('*');
+                    for (const el of all) {{
+                        const style = el.getAttribute('style') || '';
+                        const bgMatch = style.match(/url\\(["']?(https?:\\/\\/[^"')]+fbcdn\\.net[^"')]+)["']?\\)/);
+                        if (bgMatch) return bgMatch[1];
+
+                        const dataSrc = el.getAttribute('data-src') || '';
+                        if (dataSrc.includes('fbcdn.net')) return dataSrc;
+
+                        if (el.tagName === 'image' || el.tagName === 'IMAGE') {{
+                            const href = el.getAttribute('href') || el.getAttribute('xlink:href') || '';
+                            if (href.includes('fbcdn.net')) return href;
+                        }}
+                    }}
+
+                    for (const el of all) {{
+                        try {{
+                            const bg = window.getComputedStyle(el).backgroundImage || '';
+                            const m = bg.match(/url\\(["']?(https?:\\/\\/[^"')]+fbcdn\\.net[^"')]+)["']?\\)/);
+                            if (m) return m[1];
+                        }} catch (e) {{}}
+                    }}
+                    return null;
+                }}
+
+                const roots = [
+                    ...document.querySelectorAll('[role="main"] [role="article"]'),
+                    ...document.querySelectorAll('[role="feed"] [role="article"]'),
+                    ...document.querySelectorAll('[role="main"] [role="listitem"]'),
+                    ...document.querySelectorAll('[role="main"] a[href]'),
+                ];
+
+                const seen = new Set();
+                const results = [];
+                const maxScanResults = {max_results * 5};
+
+                for (const root of roots) {{
+                    if (results.length >= maxScanResults) break;
+
+                    const links = root.matches?.('a[href]') ? [root] : Array.from(root.querySelectorAll('a[href]'));
+                    let profileUrl = null;
+                    let profileName = null;
+
+                    for (const link of links) {{
+                        const resolved = resolveHref(link.getAttribute('href'));
+                        if (!resolved || resolved.includes('__tn__')) continue;
+                        if (isExcluded(resolved)) continue;
+
+                        const url = normalizeUrl(resolved);
+                        const name = textFromLink(link);
+                        if (!name || name.length <= 1 || seen.has(url)) continue;
+
+                        profileUrl = url;
+                        profileName = name;
+                        seen.add(url);
+                        break;
+                    }}
+
+                    if (!profileUrl) continue;
+
+                    const imgSrc = findProfilePic(root.parentElement || root);
+                    results.push({{ url: profileUrl, name: profileName, imgSrc }});
+                }}
+
+                return results;
+            }}
+        """)
+
+    def _page_looks_blocked(self, dom_stats: Dict[str, int], preview: Dict[str, str]) -> bool:
+        """Heuristic for challenge/shell pages that should not be treated as genuine zero results."""
+        title = (preview.get("title") or "").lower()
+        body = (preview.get("bodyText") or "").lower()
+        combined = f"{title} {body}"
+
+        no_results_markers = [
+            "no results found",
+            "we couldn't find anything",
+            "we didn't find anything",
+        ]
+        if any(marker in combined for marker in no_results_markers):
+            return False
+
+        blocked_markers = [
+            "log in", "login", "sign up", "join facebook", "create new account",
+            "checkpoint", "suspicious activity", "confirm it was you",
+            "try again later", "temporarily blocked", "security check",
+            "your account has been locked",
+        ]
+
+        dom_is_empty = (dom_stats or {}).get("fb_links", 0) == 0 and (dom_stats or {}).get("all_imgs", 0) == 0
+        return dom_is_empty or any(marker in combined for marker in blocked_markers)
+
+    def _build_profiles_from_candidates(
+        self,
+        raw_profiles: List[Dict[str, Any]],
+        identifier: str,
+        max_results: int
+    ) -> List[Dict[str, Any]]:
+        """Normalize extracted search candidates into profile records."""
+        profiles = []
+        seen_urls = set()
+        query_words = identifier.lower().split()
+
+        for item in raw_profiles:
+            url = item.get("url", "")
+            name = item.get("name", "")
+            if not url or url in seen_urls:
+                continue
+            seen_urls.add(url)
+
+            id_match = re.search(r'profile\.php\?id=(\d+)', url)
+            username = id_match.group(1) if id_match else url.rstrip('/').split('/')[-1]
+
+            name_lower = name.lower()
+            username_lower = username.lower()
+            if not any(word in name_lower or word in username_lower for word in query_words):
+                continue
+
+            profiles.append({
+                "name": name,
+                "username": username,
+                "profile_url": url,
+                "profile_image": item.get("imgSrc"),
+                "bio": None,
+                "location": None,
+                "workplace": None,
+                "platform": "facebook"
+            })
+            if len(profiles) >= max_results:
+                break
+
+        return profiles
 
     async def collect(self, url: str, scrape_posts: bool = False, max_posts: int = 20) -> Dict[str, Any]:
         """
@@ -842,6 +1071,124 @@ class FacebookCollector(BaseCollector):
         
         return result
     
+    async def search(self, identifier: str, max_results: int = 3, scrape_posts: bool = False, max_posts: int = 20) -> Dict[str, Any]:
+        """
+        Search Facebook using multiple search routes and better blocked-page detection.
+        """
+        encoded_query = identifier.replace(' ', '+')
+        search_urls = [
+            ("people", self.SEARCH_URL.format(query=encoded_query)),
+            ("top", self.TOP_SEARCH_URL.format(query=encoded_query)),
+            ("mbasic_people", self.MBASIC_SEARCH_URL.format(query=encoded_query)),
+        ]
+
+        result = {
+            "success": False,
+            "platform": "facebook",
+            "query": identifier,
+            "profiles": [],
+            "error": None
+        }
+
+        try:
+            logger.info(f"[Facebook] Searching for: {identifier}")
+
+            profiles: List[Dict[str, Any]] = []
+            last_error = None
+
+            for strategy_name, search_url in search_urls:
+                logger.info(f"[Facebook] Search strategy={strategy_name} url={search_url}")
+
+                try:
+                    await self.page.goto(search_url, wait_until="domcontentloaded", timeout=90000)
+                except Exception as nav_err:
+                    logger.warning(f"[Facebook] goto timeout/error for {strategy_name} (non-fatal): {nav_err}")
+
+                current_url = self.page.url if self.page else ""
+                if "facebook.com" not in current_url:
+                    last_error = "Navigation to search page failed"
+                    continue
+
+                if await self.check_login_wall():
+                    result["error"] = "Not authenticated - session may be expired"
+                    logger.warning("[Facebook] Login wall detected during search")
+                    return result
+
+                await self._settle_search_page()
+
+                logger.info(f"[Facebook] Page settled at: {self.page.url}")
+                dom_stats = await self._get_search_dom_stats()
+                preview = await self._get_page_text_preview()
+                logger.info(f"[Facebook] DOM stats ({strategy_name}): {dom_stats}")
+                logger.info(
+                    f"[Facebook] Page preview ({strategy_name}): "
+                    f"title={preview.get('title', '')!r} body={preview.get('bodyText', '')[:180]!r}"
+                )
+
+                raw_profiles = await self._extract_live_search_profiles(max_results)
+                logger.info(f"[Facebook] DOM extraction found {len(raw_profiles)} raw links using {strategy_name}")
+                if raw_profiles:
+                    sample = raw_profiles[0]
+                    logger.info(
+                        f"[Facebook] Sample ({strategy_name}): "
+                        f"name={sample.get('name')!r} "
+                        f"imgSrc={'YES:'+str(sample.get('imgSrc',''))[:60] if sample.get('imgSrc') else 'NONE'}"
+                    )
+
+                profiles = self._build_profiles_from_candidates(raw_profiles, identifier, max_results)
+                if profiles:
+                    break
+
+                if strategy_name == "mbasic_people":
+                    html = await self.get_page_html()
+                    if html:
+                        parsed_profiles = self._parse_search_results(html, identifier, max_results=max_results)
+                        if parsed_profiles:
+                            profiles = parsed_profiles[:max_results]
+                            logger.info(f"[Facebook] HTML fallback found {len(profiles)} profiles on mbasic")
+                            break
+
+                if self._page_looks_blocked(dom_stats, preview):
+                    last_error = (
+                        "Facebook search page loaded without results UI. "
+                        "Session may be challenged, restricted, or served an unsupported layout."
+                    )
+                else:
+                    last_error = f"No matching profiles found via {strategy_name}"
+
+            if not profiles and last_error:
+                result["error"] = last_error
+                logger.warning(f"[Facebook] {last_error}")
+                return result
+
+            if scrape_posts and profiles:
+                logger.info(f"[Facebook] Scraping posts from {len(profiles)} profiles...")
+                for profile in profiles:
+                    if profile.get("profile_url"):
+                        try:
+                            await self.navigate_to_url(profile["profile_url"], min_delay=2.0)
+                            await asyncio.sleep(2)
+                            posts = await self.content_scraper.scrape_facebook_posts(
+                                self.page, profile["profile_url"], max_posts
+                            )
+                            profile["posts"] = posts
+                            logger.info(f"[Facebook] Scraped {len(posts)} posts from {profile['username']}")
+                        except Exception as e:
+                            logger.warning(f"[Facebook] Failed to scrape posts from {profile['username']}: {e}")
+                            profile["posts"] = []
+
+            result["profiles"] = profiles
+            result["success"] = True
+            result["profile_count"] = len(profiles)
+
+            logger.info(f"[Facebook] Search found {len(profiles)} profiles for '{identifier}'")
+
+        except Exception as e:
+            logger.error(f"[Facebook] Search failed: {e}")
+            result["error"] = str(e)
+
+        return result
+
     def _parse_search_results(self, html: str, query: str, max_results: int = 3) -> List[Dict]:
         """
         Parse Facebook search result HTML to extract profile information.

@@ -5,6 +5,23 @@
 // Displays real-time stats, facts, tips, and social media insights
 
 import React, { useState, useEffect } from 'react';
+import { 
+  BarChart3, 
+  Users, 
+  Database, 
+  Search, 
+  CheckCircle2, 
+  XCircle, 
+  Lightbulb,
+  Clock,
+  LayoutDashboard,
+  ShieldCheck,
+  AlertTriangle,
+  History,
+  Facebook,
+  Instagram,
+  Linkedin
+} from 'lucide-react';
 
 const InteractiveScanDashboard = ({ progress, isScanning }) => {
   const [factIndex, setFactIndex] = useState(0);
@@ -67,17 +84,17 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
   // Platform insights
   const platformInsights = {
     facebook: {
-      icon: "📘",
+      icon: <Facebook className="w-5 h-5 text-blue-600" />,
       risks: ["Friend lists expose network", "Location data in posts", "Phone number searchable"],
       tips: ["Limit profile visibility", "Disable location services", "Review apps with access"]
     },
     instagram: {
-      icon: "📷",
+      icon: <Instagram className="w-5 h-5 text-pink-500" />,
       risks: ["Photos have metadata", "Story locations public", "Business profile details"],
       tips: ["Remove photo metadata", "Don't tag locations", "Private account recommended"]
     },
     linkedin: {
-      icon: "💼",
+      icon: <Linkedin className="w-5 h-5 text-indigo-600" />,
       risks: ["Employment information exposed", "Endorsements reveal skills", "Profile searches tracked"],
       tips: ["Limit profile visibility", "Disable/reduce endorsements", "Change search privacy"]
     }
@@ -114,35 +131,29 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
           <h3 className="text-lg font-bold text-blue-900 mb-4">📊 Scan Progress</h3>
           
-          <div className="grid grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-3 gap-6 mb-8">
             {/* Stat Card 1: Platforms */}
-            <div className="bg-white rounded-xl p-4 border border-blue-100">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600">
-                  {platformsScanned}
-                </div>
-                <div className="text-sm text-gray-600 mt-1">Platforms Scanned</div>
+            <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xl shadow-blue-50/50 flex flex-col items-center justify-center transition-all hover:scale-[1.02]">
+              <div className="text-4xl font-black text-blue-600 mb-2">
+                {platformsScanned}
               </div>
+              <div className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Platforms Scanned</div>
             </div>
 
             {/* Stat Card 2: Profiles */}
-            <div className="bg-white rounded-xl p-4 border border-indigo-100">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-indigo-600">
-                  {totalProfiles}
-                </div>
-                <div className="text-sm text-gray-600 mt-1">Profiles Found</div>
+            <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xl shadow-indigo-50/50 flex flex-col items-center justify-center transition-all hover:scale-[1.02]">
+              <div className="text-4xl font-black text-indigo-600 mb-2">
+                {totalProfiles}
               </div>
+              <div className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Profiles Found</div>
             </div>
 
             {/* Stat Card 3: Data Points */}
-            <div className="bg-white rounded-xl p-4 border border-purple-100">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-600">
-                  {progress.piiCount || 0}
-                </div>
-                <div className="text-sm text-gray-600 mt-1">PII Items</div>
+            <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xl shadow-purple-50/50 flex flex-col items-center justify-center transition-all hover:scale-[1.02]">
+              <div className="text-4xl font-black text-purple-600 mb-2">
+                {progress.piiCount || 0}
               </div>
+              <div className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">PII Items</div>
             </div>
           </div>
 
@@ -154,7 +165,7 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
                 <div key={platform} className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-2">
                     <span className="text-lg">
-                      {platformInsights[platform]?.icon || '🌐'}
+                      {platformInsights[platform]?.icon || <LayoutDashboard className="w-5 h-5 text-gray-400" />}
                     </span>
                     <span className="capitalize font-medium text-gray-700">{platform}</span>
                   </div>
@@ -162,26 +173,19 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
                     {data.status === 'searching' && (
                       <>
                         <span className="text-xs text-blue-600 font-semibold">Searching...</span>
-                        <svg className="w-4 h-4 text-blue-500 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
+                        <Search className="w-4 h-4 text-blue-500 animate-pulse" />
                       </>
                     )}
                     {data.status === 'complete' && (
                       <>
                         <span className="text-xs text-green-600 font-semibold">{data.count} found</span>
-                        <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                        </svg>
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
                       </>
                     )}
                     {data.status === 'error' && (
                       <>
                         <span className="text-xs text-red-600 font-semibold">Failed</span>
-                        <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                        </svg>
+                        <XCircle className="w-4 h-4 text-red-500" />
                       </>
                     )}
                   </div>
@@ -193,8 +197,11 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
 
         {/* Activity Timeline */}
         {progress.messages && progress.messages.length > 0 && (
-          <div className="bg-white border border-gray-200 rounded-2xl p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4">⏱️ Activity Timeline</h3>
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+            <div className="flex items-center gap-2 mb-4">
+              <History className="w-5 h-5 text-gray-500" />
+              <h3 className="text-lg font-bold text-gray-900 leading-none">Activity Timeline</h3>
+            </div>
             
             <div className="max-h-64 overflow-y-auto space-y-2">
               {progress.messages.slice().reverse().map((msg, idx) => (
@@ -225,11 +232,13 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
       {/* Right Column: Facts & Tips */}
       <div className="space-y-6">
         {/* Privacy Fact */}
-        <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 min-h-64 flex flex-col justify-between">
+        <div className="bg-blue-50 border-2 border-blue-200 rounded-2xl p-6 min-h-64 flex flex-col justify-between shadow-sm">
           <div>
-            <div className="text-4xl mb-3">{currentFact.icon}</div>
-            <h4 className="text-sm font-bold text-amber-900 mb-2">{currentFact.title}</h4>
-            <p className="text-sm text-amber-800 leading-relaxed">
+            <div className="bg-white w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-sm mb-4">
+              <ShieldCheck className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xs font-black uppercase tracking-widest text-blue-900 mb-2">{currentFact.title}</h4>
+            <p className="text-sm text-blue-800 leading-relaxed font-medium">
               {currentFact.fact}
             </p>
           </div>
@@ -250,8 +259,11 @@ const InteractiveScanDashboard = ({ progress, isScanning }) => {
         </div>
 
         {/* Platform Tips */}
-        <div className="bg-white border border-gray-200 rounded-2xl p-6">
-          <h4 className="text-sm font-bold text-gray-900 mb-4">💡 Platform Tips</h4>
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-2 mb-4">
+            <Lightbulb className="w-5 h-5 text-amber-500" />
+            <h4 className="text-sm font-bold text-gray-900">Platform Tips</h4>
+          </div>
           
           <div className="space-y-3">
             {Object.entries(platformInsights).map(([platform, insight]) => (

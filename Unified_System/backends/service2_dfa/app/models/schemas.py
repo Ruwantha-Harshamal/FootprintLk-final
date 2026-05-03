@@ -2604,6 +2604,10 @@ class PlatformSearchResponse(BaseModel):
         None,
         description="Transliterated version of identifier (if Sinhala was detected)"
     )
+    transliteration_variants: Optional[List[str]] = Field(
+        None,
+        description="List of all possible transliteration variants"
+    )
     identifier_type: str = Field(
         ...,
         description="The type of identifier that was detected/used"

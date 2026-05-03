@@ -59,7 +59,7 @@ const navigation: NavItem[] = [
   },
   {
     title: 'Privacy Compliance Advisor',
-    href: '/dashboard/risk-scoring',
+    href: '/dashboard/privacy-advisor',
     icon: TrendingUp,
     enabled: true,
     color: 'text-orange-500',

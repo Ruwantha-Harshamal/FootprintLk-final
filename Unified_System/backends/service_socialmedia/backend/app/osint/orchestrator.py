@@ -28,11 +28,15 @@ from datetime import datetime
 from app.osint.session_manager import SessionManager
 from app.osint.collectors import (
     InstagramCollector,
-    FacebookCollector
+    FacebookCollector,
+    LinkedInCollector,
+    TwitterCollector
 )
 from app.osint.parsers import (
     InstagramParser,
-    FacebookParser
+    FacebookParser,
+    LinkedInParser,
+    TwitterParser
 )
 from app.osint.discovery import IdentifierDetector, URLGenerator, SearchEngine
 
@@ -61,13 +65,17 @@ class OSINTOrchestrator:
     # Platform to collector mapping
     COLLECTORS = {
         "instagram": InstagramCollector,
-        "facebook": FacebookCollector
+        "facebook": FacebookCollector,
+        "linkedin": LinkedInCollector,
+        "twitter": TwitterCollector
     }
     
     # Platform to parser mapping
     PARSERS = {
         "instagram": InstagramParser,
-        "facebook": FacebookParser
+        "facebook": FacebookParser,
+        "linkedin": LinkedInParser,
+        "twitter": TwitterParser
     }
     
     def __init__(self, ws_manager: Optional[ConnectionManager] = None):

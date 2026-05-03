@@ -51,7 +51,7 @@ class SessionManager:
         supported_platforms: List of platforms with session support
     """
     
-    SUPPORTED_PLATFORMS = ["instagram", "facebook"]
+    SUPPORTED_PLATFORMS = ["instagram", "facebook", "linkedin"]
     SESSION_VALIDITY_DAYS = 30  # Sessions expire after 30 days
     
     def __init__(self, session_dir: Optional[str] = None):

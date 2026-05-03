@@ -462,6 +462,16 @@ TAG_CLAUSE_MAP: Dict[str, _ClauseSet] = {
         "TCA:46B",       # Deceiving via telecom
     ),
 
+    "nid": _fs(
+        "PDPA:6(1)b)", "PDPA:7(a)", "PDPA:10(a)", "PDPA:12(1)(a)", "CCA:7(a)", "PDPA:7(b)",
+    ),
+
+    "ip": _fs(
+        "CCA:3(a)",      # Unauthorized access (IP as access info)
+        "PDPA:10(a)",    # Integrity and confidentiality
+        "TCA:52(a)",     # Unauthorized intrusion
+    ),
+
     "img_exposed": _fs(
         "OSA:20(1)",     # Harassment via statements/images
         "OSA:18(a)",     # Online cheating by personation

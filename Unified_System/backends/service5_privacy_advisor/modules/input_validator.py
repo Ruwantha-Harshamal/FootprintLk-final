@@ -14,13 +14,14 @@ Responsibilities:
 from typing import List, Dict
 
 # Recognized PII tag keys (includes incident indicators treated as high-priority tags)
-VALID_TAGS = {"name", "id", "phone", "email", "addr", "dob", "username", "location",
-              "impersonate", "img_exposed", "passwords"}
+VALID_TAGS = {"name", "id", "nid", "phone", "email", "addr", "dob", "username", "location",
+              "impersonate", "img_exposed", "passwords", "ip", "education", "workplace"}
 
 # Human-readable labels for PII tags
 TAG_LABELS = {
     "name": "Full Name",
     "id": "National ID / NIC",
+    "nid": "National ID / NIC",
     "phone": "Phone Number",
     "email": "Email Address",
     "addr": "Physical Address",
@@ -30,6 +31,9 @@ TAG_LABELS = {
     "impersonate": "Impersonation",
     "img_exposed": "Image / Photo Exposed",
     "passwords": "Passwords / Credentials",
+    "ip": "IP Address",
+    "education": "Education Background",
+    "workplace": "Workplace Info",
 }
 
 

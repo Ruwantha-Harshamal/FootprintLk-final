@@ -1,115 +1,168 @@
 {
   "metadata": {
     "platform": "facebook",
-    "created_at": "2026-05-03T09:18:45.000000",
+    "created_at": "2026-05-04T00:48:40.114855",
     "version": "1.0"
   },
   "storageState": {
     "cookies": [
       {
-        "domain": ".facebook.com",
-        "expirationDate": 1810329297.908193,
-        "hostOnly": false,
-        "httpOnly": true,
         "name": "datr",
-        "path": "/",
-        "sameSite": "None",
-        "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "0RbYaeRX8uoI74b6Y-1o7niR"
-      },
-      {
+        "value": "P5_3aaUVxT8GO5Y7i8JrkIN1",
         "domain": ".facebook.com",
-        "expirationDate": 1785556016.282929,
-        "hostOnly": false,
+        "path": "/",
+        "expires": 1812395839.522105,
         "httpOnly": true,
-        "name": "fr",
-        "path": "/",
-        "sameSite": "None",
         "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "1qsaAbKA17aAinOc1.AWctjDrA9B0OYTVedD9qe8Nk8GXCbGoEb6a9N9RXqJL6lURv_i0.Bp9sUv..AAA.0.0.Bp9sUv.AWegsPlnvj6xo2wU0YeckcaLIts"
+        "sameSite": "None"
       },
       {
+        "name": "ps_l",
+        "value": "1",
         "domain": ".facebook.com",
-        "expirationDate": 1809316016.283111,
-        "hostOnly": false,
+        "path": "/",
+        "expires": 1812395840.834316,
         "httpOnly": true,
-        "name": "xs",
-        "path": "/",
-        "sameSite": "None",
         "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "13%3AW4T6KtYdSLN9ig%3A2%3A1777769369%3A-1%3A-1%3A%3AAcy50EzW61HNgqo4cJKY12YVAoNP3unAkffwH422Vg"
+        "sameSite": "Lax"
       },
       {
+        "name": "ps_n",
+        "value": "1",
         "domain": ".facebook.com",
-        "expirationDate": 1809316016.282703,
-        "hostOnly": false,
-        "httpOnly": false,
-        "name": "c_user",
         "path": "/",
-        "sameSite": "None",
-        "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "61587829168393"
-      },
-      {
-        "domain": ".facebook.com",
-        "hostOnly": false,
-        "httpOnly": false,
-        "name": "presence",
-        "path": "/",
-        "sameSite": "Lax",
-        "secure": true,
-        "session": true,
-        "storeId": null,
-        "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1777769376694%2C%22v%22%3A1%7D"
-      },
-      {
-        "domain": ".facebook.com",
-        "expirationDate": 1778374176,
-        "hostOnly": false,
-        "httpOnly": false,
-        "name": "dpr",
-        "path": "/",
-        "sameSite": "None",
-        "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "1.5"
-      },
-      {
-        "domain": ".facebook.com",
-        "expirationDate": 1812329371.72622,
-        "hostOnly": false,
+        "expires": 1812395840.834418,
         "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
         "name": "sb",
+        "value": "QJ_3aZPW7RguZ1I3kdUt5eoa",
+        "domain": ".facebook.com",
         "path": "/",
-        "sameSite": "None",
+        "expires": 1812395908.206937,
+        "httpOnly": true,
         "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "0xbYaczRP7TTUjgV7zd8KAqH"
+        "sameSite": "None"
       },
       {
-        "domain": ".facebook.com",
-        "expirationDate": 1778374176,
-        "hostOnly": false,
-        "httpOnly": false,
         "name": "wd",
+        "value": "1280x800",
+        "domain": ".facebook.com",
         "path": "/",
-        "sameSite": "Lax",
+        "expires": 1778440713,
+        "httpOnly": false,
         "secure": true,
-        "session": false,
-        "storeId": null,
-        "value": "1280x585"
+        "sameSite": "Lax"
+      },
+      {
+        "name": "csrftoken",
+        "value": "SrqyQTjYzb_zFvxZkcUsgw",
+        "domain": ".instagram.com",
+        "path": "/",
+        "expires": 1812395843.531767,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "mid",
+        "value": "afefQwALAAHCtvjvarOcqn6A4Lcc",
+        "domain": ".instagram.com",
+        "path": "/",
+        "expires": 1812395843.531814,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "c_user",
+        "value": "61587829168393",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1809371911.518604,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "fr",
+        "value": "1nHUpZP7YHHRuQHR3.AWfXbebedIXlK0dCytCtPw0SI5Impa8qUC3CqIjeU-rlYiHant0.Bp95-H..AAA.0.0.Bp95-H.AWfMBTIFqBNUQasSGr6w9ug7ih0",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1785611911.518711,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "xs",
+        "value": "4%3AF6LeW_e1oHTbEQ%3A2%3A1777835906%3A-1%3A-1%3A%3AAcxKPd3SzSEOl9lpVkjKWSQOpJiFmcthiezvofZ27w",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1809371911.518771,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "presence",
+        "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1777835913452%2C%22v%22%3A1%7D",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": -1,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "Lax"
       }
     ],
-    "origins": []
+    "origins": [
+      {
+        "origin": "https://web.facebook.com",
+        "localStorage": [
+          {
+            "name": "screen_time_period_logging_facebook",
+            "value": "{\"actorId\":\"61587829168393\",\"currentIntervalLastTick\":1777835915,\"currentIntervalStart\":1777835910,\"initRemoteAgg\":{\"timestamp\":1777835687,\"today_s\":301},\"intervals\":[],\"lastCallbackAttempt\":1777835910,\"localStorageId\":\"83519428\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+          },
+          {
+            "name": "last_headload_time",
+            "value": "1777835910733"
+          },
+          {
+            "name": "RSTData",
+            "value": "{}"
+          },
+          {
+            "name": "hb_timestamp",
+            "value": "1777835873239"
+          },
+          {
+            "name": "bdz_playback_state",
+            "value": "{\"session_key\":\"mobv76nv\",\"buffer_length\":60}"
+          },
+          {
+            "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+            "value": "1777835910743"
+          },
+          {
+            "name": "ares_last_signal_flush",
+            "value": "1776971917435"
+          },
+          {
+            "name": "signal_flush_timestamp",
+            "value": "1777835843225"
+          },
+          {
+            "name": "Session",
+            "value": "g0nidz:1777835952205"
+          },
+          {
+            "name": "banzai:last_storage_flush",
+            "value": "1777835843903.9"
+          }
+        ]
+      }
+    ]
   }
 }

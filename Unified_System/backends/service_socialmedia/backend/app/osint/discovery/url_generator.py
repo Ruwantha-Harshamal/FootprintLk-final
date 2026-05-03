@@ -22,6 +22,9 @@ class URLGenerator:
     PLATFORMS = {
         "instagram": "https://www.instagram.com/{username}/",
         "facebook": "https://www.facebook.com/{username}",
+        "linkedin": "https://www.linkedin.com/in/{username}/",
+        "twitter": "https://twitter.com/{username}",
+        "x": "https://x.com/{username}",
     }
     
     @staticmethod
@@ -50,6 +53,14 @@ class URLGenerator:
                 # For Facebook, use search URL with full name
                 encoded_name = username.replace(' ', '+')
                 return f"https://www.facebook.com/search/people/?q={encoded_name}"
+            elif platform == "linkedin":
+                # For LinkedIn, use search URL with full name
+                encoded_name = username.replace(' ', '+')
+                return f"https://www.linkedin.com/search/results/people/?keywords={encoded_name}"
+            elif platform in ["twitter", "x"]:
+                # For X/Twitter, use search URL with full name
+                encoded_name = username.replace(' ', '+')
+                return f"https://x.com/search?q={encoded_name}&f=user"
             # For Instagram, the orchestrator will use search_and_collect instead
             # For other platforms with spaces, convert to possible username format
             else:
@@ -136,6 +147,9 @@ class URLGenerator:
         SEARCH_URLS = {
             "instagram": f'https://www.google.com/search?q=site:instagram.com+"{query}"',
             "facebook": f'https://www.facebook.com/search/people/?q={query.replace(" ", "+")}',
+            "linkedin": f'https://www.linkedin.com/search/results/people/?keywords={query.replace(" ", "+")}',
+            "twitter": f'https://x.com/search?q={query.replace(" ", "+")}&f=user',
+            "x": f'https://x.com/search?q={query.replace(" ", "+")}&f=user'
         }
         
         if platform not in SEARCH_URLS:

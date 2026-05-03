@@ -339,6 +339,7 @@ _SEVERITY_ORDER = {"Critical": 0, "High": 1, "Moderate": 2, "Low": 3}
 _FEATURE_LABELS = {
     "name": "your full name",
     "id": "your National ID / NIC",
+    "nid": "your National ID / NIC",
     "phone": "your phone number",
     "email": "your email address",
     "addr": "your physical address",
@@ -348,15 +349,16 @@ _FEATURE_LABELS = {
     "impersonate": "identity impersonation",
     "img_exposed": "your personal images",
     "platform": "a public platform",
+    "ip": "your IP address",
     "severity_Critical": "the critical severity of this incident",
     "severity_High": "the high severity of this incident",
     "severity_Moderate": "the moderate severity of this incident",
 }
 
 _FEATURE_WEIGHTS = {
-    "impersonate": 0.95, "img_exposed": 0.85, "id": 0.90,
+    "impersonate": 0.95, "img_exposed": 0.85, "id": 0.90, "nid": 0.90,
     "phone": 0.75, "email": 0.70, "name": 0.65, "addr": 0.80,
-    "dob": 0.70, "username": 0.50, "location": 0.60, "platform": 0.55,
+    "dob": 0.70, "username": 0.50, "location": 0.60, "platform": 0.55, "ip": 0.50,
     "severity_Critical": 0.90, "severity_High": 0.70, "severity_Moderate": 0.45,
 }
 

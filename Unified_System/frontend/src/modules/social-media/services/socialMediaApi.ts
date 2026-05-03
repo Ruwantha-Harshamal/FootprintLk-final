@@ -8,6 +8,41 @@ export interface ScanRequest {
   platforms?: string[];
 }
 
+export interface PlatformSearchRequest {
+  identifier: string;
+  identifier_type?: string;
+  platforms?: string[];
+  max_results_per_platform?: number;
+}
+
+export interface PlatformSearchResponse {
+  success: boolean;
+  search_id: string;
+  identifier: string;
+  transliterated_identifier?: string;
+  transliteration_variants?: string[];
+  identifier_type: string;
+  total_profiles_found: number;
+  platform_results: Record<string, any[]>;
+  platforms_searched: string[];
+  platforms_failed: Record<string, string>;
+}
+
+export interface AnalyzeSelectedRequest {
+  search_id: string;
+  selected_profile_ids: string[];
+  analysis_options: {
+    scrape_posts?: boolean;
+    max_posts?: number;
+    detect_impersonations?: boolean;
+    extract_pii?: boolean;
+    generate_report?: boolean;
+  };
+  // Fallback for stateless backends
+  platform_results?: any;
+  identifier?: string;
+}
+
 export interface DfaAnalyzeResponse {
   input: string;
   identifier_type: string;
@@ -45,11 +80,26 @@ export interface DfaAnalyzeResponse {
 
 export const socialMediaApi = {
   /**
-   * Start a digital footprint scan
+   * Start a digital footprint scan (Legacy / One-phase)
    */
   startScan: async (data: ScanRequest): Promise<DfaAnalyzeResponse> => {
-    // OSINT scans take time (scraping/dorking), so we increase the timeout to 120s
     return await apiClient.post(apiConfig.endpoints.social.scan, data, { timeout: 120000 });
+  },
+
+  /**
+   * Phase 1: Search platforms for candidate profiles
+   */
+  searchPlatforms: async (data: PlatformSearchRequest) => {
+    const response = await apiClient.post('/api/dfa/api/platform-search', data, { timeout: 60000 });
+    return response.data || response;
+  },
+
+  /**
+   * Phase 2: Analyze selected profiles in depth
+   */
+  analyzeSelected: async (data: AnalyzeSelectedRequest) => {
+    const response = await apiClient.post('/api/dfa/api/analyze-selected-profiles', data, { timeout: 180000 });
+    return response.data || response;
   },
 
   /**

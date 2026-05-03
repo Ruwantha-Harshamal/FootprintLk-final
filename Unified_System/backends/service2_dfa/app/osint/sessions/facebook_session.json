@@ -1,0 +1,168 @@
+{
+  "metadata": {
+    "platform": "facebook",
+    "created_at": "2026-05-04T00:48:40.114855",
+    "version": "1.0"
+  },
+  "storageState": {
+    "cookies": [
+      {
+        "name": "datr",
+        "value": "P5_3aaUVxT8GO5Y7i8JrkIN1",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1812395839.522105,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "ps_l",
+        "value": "1",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1812395840.834316,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "ps_n",
+        "value": "1",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1812395840.834418,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "sb",
+        "value": "QJ_3aZPW7RguZ1I3kdUt5eoa",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1812395908.206937,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "wd",
+        "value": "1280x800",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1778440713,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "Lax"
+      },
+      {
+        "name": "csrftoken",
+        "value": "SrqyQTjYzb_zFvxZkcUsgw",
+        "domain": ".instagram.com",
+        "path": "/",
+        "expires": 1812395843.531767,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "mid",
+        "value": "afefQwALAAHCtvjvarOcqn6A4Lcc",
+        "domain": ".instagram.com",
+        "path": "/",
+        "expires": 1812395843.531814,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "c_user",
+        "value": "61587829168393",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1809371911.518604,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "fr",
+        "value": "1nHUpZP7YHHRuQHR3.AWfXbebedIXlK0dCytCtPw0SI5Impa8qUC3CqIjeU-rlYiHant0.Bp95-H..AAA.0.0.Bp95-H.AWfMBTIFqBNUQasSGr6w9ug7ih0",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1785611911.518711,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "xs",
+        "value": "4%3AF6LeW_e1oHTbEQ%3A2%3A1777835906%3A-1%3A-1%3A%3AAcxKPd3SzSEOl9lpVkjKWSQOpJiFmcthiezvofZ27w",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": 1809371911.518771,
+        "httpOnly": true,
+        "secure": true,
+        "sameSite": "None"
+      },
+      {
+        "name": "presence",
+        "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1777835913452%2C%22v%22%3A1%7D",
+        "domain": ".facebook.com",
+        "path": "/",
+        "expires": -1,
+        "httpOnly": false,
+        "secure": true,
+        "sameSite": "Lax"
+      }
+    ],
+    "origins": [
+      {
+        "origin": "https://web.facebook.com",
+        "localStorage": [
+          {
+            "name": "screen_time_period_logging_facebook",
+            "value": "{\"actorId\":\"61587829168393\",\"currentIntervalLastTick\":1777835915,\"currentIntervalStart\":1777835910,\"initRemoteAgg\":{\"timestamp\":1777835687,\"today_s\":301},\"intervals\":[],\"lastCallbackAttempt\":1777835910,\"localStorageId\":\"83519428\",\"syncedL24HS\":null,\"syncedTodayS\":null}"
+          },
+          {
+            "name": "last_headload_time",
+            "value": "1777835910733"
+          },
+          {
+            "name": "RSTData",
+            "value": "{}"
+          },
+          {
+            "name": "hb_timestamp",
+            "value": "1777835873239"
+          },
+          {
+            "name": "bdz_playback_state",
+            "value": "{\"session_key\":\"mobv76nv\",\"buffer_length\":60}"
+          },
+          {
+            "name": "mw_encrypted_backups_restore_upsell_first_impression_time_key",
+            "value": "1777835910743"
+          },
+          {
+            "name": "ares_last_signal_flush",
+            "value": "1776971917435"
+          },
+          {
+            "name": "signal_flush_timestamp",
+            "value": "1777835843225"
+          },
+          {
+            "name": "Session",
+            "value": "g0nidz:1777835952205"
+          },
+          {
+            "name": "banzai:last_storage_flush",
+            "value": "1777835843903.9"
+          }
+        ]
+      }
+    ]
+  }
+}

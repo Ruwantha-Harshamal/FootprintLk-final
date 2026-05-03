@@ -9,18 +9,41 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import InteractiveScanDashboard from '../components/InteractiveScanDashboard';
 import TransliterationSelector from '../components/TransliterationSelector';
+import { 
+  Shield, 
+  Search, 
+  Activity, 
+  ArrowRight, 
+  ShieldAlert, 
+  CheckCircle, 
+  Info, 
+  Settings,
+  User,
+  Facebook,
+  Instagram,
+  Linkedin,
+  AlertTriangle
+} from 'lucide-react';
 
-// Profile avatar with initials fallback (handles CORS-blocked images like Facebook)
+// Route CDN image URLs through the backend proxy to bypass CDN hotlink/IP blocks
+const proxiedUrl = (url) => {
+  if (!url) return null;
+  if (url.startsWith('data:') || url.startsWith('/')) return url;
+  return `/api/proxy-image?url=${encodeURIComponent(url)}`;
+};
+
+// Profile avatar with initials fallback
 function ProfileAvatar({ url, initials, platform }) {
   const [imgError, setImgError] = useState(false);
+  const src = proxiedUrl(url);
+  
   const platformColors = {
     facebook: 'bg-blue-600',
     instagram: 'bg-pink-500',
-    // linkedin: 'bg-indigo-600', // Temporarily removed
   };
   const bgColor = platformColors[platform] || 'bg-slate-400';
 
-  if (!url || imgError) {
+  if (!url || imgError || !src) {
     return (
       <div className={`flex-shrink-0 w-12 h-12 rounded-full ${bgColor} flex items-center justify-center border-2 border-white shadow-sm`}>
         <span className="text-white font-bold text-sm">{initials || '?'}</span>
@@ -29,7 +52,7 @@ function ProfileAvatar({ url, initials, platform }) {
   }
   return (
     <img
-      src={url}
+      src={src}
       alt="Profile"
       className="flex-shrink-0 w-12 h-12 rounded-full object-cover border-2 border-slate-200"
       onError={() => setImgError(true)}
@@ -37,39 +60,20 @@ function ProfileAvatar({ url, initials, platform }) {
   );
 }
 
-// Platform configurations with SVG icons
+// Platform configurations
 const PLATFORMS = [
   {
     id: 'facebook',
     name: 'Facebook',
     color: 'blue',
-    icon: (
-      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-      </svg>
-    )
+    icon: <Facebook className="w-8 h-8" />
   },
   {
     id: 'instagram',
     name: 'Instagram',
     color: 'pink',
-    icon: (
-      <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-      </svg>
-    )
+    icon: <Instagram className="w-8 h-8" />
   }
-  // LinkedIn temporarily removed
-  // {
-  //   id: 'linkedin',
-  //   name: 'LinkedIn',
-  //   color: 'indigo',
-  //   icon: (
-  //     <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-  //       <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-  //     </svg>
-  //   )
-  // }
 ];
 
 // Color classes for platform cards
@@ -97,8 +101,8 @@ const COLOR_CLASSES = {
 function AnalyzePage() {
   // State for the search phase
   const [identifier, setIdentifier] = useState('');
-  const [identifierType, setIdentifierType] = useState('');
-  const [selectedPlatform, setSelectedPlatform] = useState(null); // Single platform selection
+  const [identifierType, setIdentifierType] = useState('name'); // Default to name
+  const [selectedPlatforms, setSelectedPlatforms] = useState(['facebook', 'instagram']); // Multi-platform by default
   const [isSearching, setIsSearching] = useState(false);
   const [searchResults, setSearchResults] = useState(null);
   
@@ -107,6 +111,7 @@ function AnalyzePage() {
   const [transliterationData, setTransliterationData] = useState(null);
   const [isCheckingTransliteration, setIsCheckingTransliteration] = useState(false);
   const [actualSearchIdentifier, setActualSearchIdentifier] = useState('');
+  const [scanMode, setScanMode] = useState('light'); // 'light' or 'deep'
 
   // State for the analysis phase
   const [selectedProfiles, setSelectedProfiles] = useState(new Map()); // Map<platform, profileId>
@@ -122,20 +127,25 @@ function AnalyzePage() {
     elapsedSeconds: 0
   });
   const [analysisOptions, setAnalysisOptions] = useState({
-    scrape_posts: true,
-    max_posts: 20,
+    scrape_posts: false,
+    max_posts: 10,
     detect_impersonations: true,
     extract_pii: true,
-    generate_report: true
+    generate_report: true,
+    deep_scan: false
   });
 
   const { showNotification } = useNotification();
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  // Handle platform selection — only one platform at a time
+  // Handle platform selection — multi-platform support
   const togglePlatform = (platformId) => {
-    setSelectedPlatform(prev => (prev === platformId ? null : platformId));
+    setSelectedPlatforms(prev => 
+      prev.includes(platformId) 
+        ? prev.filter(p => p !== platformId) 
+        : [...prev, platformId]
+    );
   };
 
   // Check for Sinhala and get transliterations
@@ -147,8 +157,8 @@ function AnalyzePage() {
       return;
     }
 
-    if (!selectedPlatform) {
-      showNotification('Please select a platform (Instagram or Facebook) to search', 'error');
+    if (selectedPlatforms.length === 0) {
+      showNotification('Please select at least one platform to search', 'error');
       return;
     }
 
@@ -199,8 +209,8 @@ function AnalyzePage() {
     try {
       const results = await searchPlatforms({
         identifier: searchIdentifier,
-        identifier_type: identifierType || undefined,
-        platforms: [selectedPlatform], // Single platform per scan
+        identifier_type: identifierType,
+        platforms: selectedPlatforms,
         max_results_per_platform: 6
       });
 
@@ -344,11 +354,11 @@ function AnalyzePage() {
     <div className="min-h-screen bg-blue-50 py-12 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-black mb-3">
+        <div className="text-center mb-12">
+          <h1 className="text-5xl font-bold text-slate-900 mb-4 tracking-tight">
             Digital Footprint Analysis
           </h1>
-          <p className="text-slate-600">
+          <p className="text-slate-500 text-lg font-medium">
             {searchResults 
               ? "Select your profiles for detailed analysis" 
               : "Enter a name or username to search across platforms"}
@@ -369,21 +379,45 @@ function AnalyzePage() {
         {!searchResults && !showTransliterationSelector && (
           <div className="bg-white rounded-2xl shadow-xl p-8">
             <form onSubmit={checkTransliteration} className="space-y-8">
+              {/* Identifier Type Selector */}
+              <div className="flex justify-center gap-4 mb-4">
+                {['name', 'username', 'email'].map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    onClick={() => setIdentifierType(type)}
+                    className={`
+                      px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all
+                      ${identifierType === type 
+                        ? 'bg-blue-600 text-white shadow-lg' 
+                        : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+                      }
+                    `}
+                  >
+                    {type}
+                  </button>
+                ))}
+              </div>
+
               {/* Identifier Input */}
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Enter Name or Username
+                <label className="block text-sm font-bold text-slate-700 mb-2">
+                  Enter {identifierType.charAt(0).toUpperCase() + identifierType.slice(1)}
                 </label>
                 <input
                   type="text"
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g., Dushan or දුෂාන්"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                  placeholder={
+                    identifierType === 'name' ? "e.g., Dushan or දුෂාන්" :
+                    identifierType === 'username' ? "e.g., dushan_01" :
+                    "e.g., dushan@example.lk"
+                  }
+                  className="w-full px-6 py-4 border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition-all text-lg font-medium"
                   disabled={isSearching}
                 />
-                <p className="mt-2 text-xs text-slate-500">
-                  Supports English and Sinhala (සිංහල) input
+                <p className="mt-3 text-xs text-slate-400 font-medium">
+                  {identifierType === 'name' ? 'Supports English and Sinhala (සිංහල) input' : `Enter a valid ${identifierType} for better results`}
                 </p>
               </div>
 
@@ -394,10 +428,10 @@ function AnalyzePage() {
                 </label>
                 <p className="text-xs text-slate-500 text-center mb-3">Choose a platform to initiate scanning</p>
                 
-                <div className="flex flex-wrap gap-3 justify-center">
+                <div className="flex flex-wrap gap-4 justify-center">
                   {PLATFORMS.map(platform => {
                     const colors = COLOR_CLASSES[platform.color];
-                    const isSelected = selectedPlatform === platform.id;
+                    const isSelected = selectedPlatforms.includes(platform.id);
                     
                     return (
                       <button
@@ -405,16 +439,16 @@ function AnalyzePage() {
                         type="button"
                         onClick={() => togglePlatform(platform.id)}
                         className={`
-                          inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm
-                          transition-all duration-200
+                          inline-flex items-center gap-3 px-6 py-3 rounded-xl font-bold text-sm
+                          transition-all duration-300
                           ${isSelected 
-                            ? `${colors.bg} ${colors.text} ${colors.border} border-2 shadow-sm` 
-                            : 'bg-white text-slate-400 border-2 border-slate-200 hover:border-slate-300'
+                            ? `${colors.bg} ${colors.text} ${colors.border} border-2 shadow-xl shadow-blue-100/50` 
+                            : 'bg-white text-slate-400 border-2 border-slate-100 hover:border-slate-200'
                           }
                         `}
                       >
                         {/* Icon */}
-                        <span className={`${isSelected ? '' : 'opacity-50'}`}>
+                        <span className={`${isSelected ? '' : 'opacity-40'}`}>
                           {platform.icon}
                         </span>
                         
@@ -423,16 +457,49 @@ function AnalyzePage() {
                         
                         {/* Checkmark */}
                         {isSelected && (
-                          <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                          </svg>
+                          <div className="w-5 h-5 bg-blue-600 rounded-full flex items-center justify-center">
+                            <CheckCircle className="w-3 h-3 text-white" />
+                          </div>
                         )}
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-3 text-xs text-slate-500 text-center">
-                  {selectedPlatform ? `${selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} selected` : 'No platform selected'}
+              </div>
+
+              {/* Scan Mode Toggle */}
+              <div>
+                <label className="block text-sm font-bold text-slate-700 mb-3 text-center">
+                  Choose Scan Intensity
+                </label>
+                <div className="flex gap-4 p-2 bg-slate-100 rounded-2xl max-w-sm mx-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setScanMode('light');
+                      setAnalysisOptions(prev => ({ ...prev, deep_scan: false, scrape_posts: false }));
+                    }}
+                    className={`flex-1 py-3 rounded-xl font-bold text-sm transition-all ${
+                      scanMode === 'light' ? 'bg-white text-blue-600 shadow-md' : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                  >
+                    Light Scan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setScanMode('deep');
+                      setAnalysisOptions(prev => ({ ...prev, deep_scan: true, scrape_posts: true, max_posts: 50 }));
+                    }}
+                    className={`flex-1 py-3 rounded-xl font-bold text-sm transition-all ${
+                      scanMode === 'deep' ? 'bg-white text-purple-600 shadow-md' : 'text-slate-500 hover:text-slate-700'
+                    }`}
+                  >
+                    Deep Scan
+                  </button>
+                </div>
+                <p className="mt-3 text-[10px] text-center font-bold text-slate-400 uppercase tracking-widest">
+                  {scanMode === 'light' ? 'Fast search via public dorking' : 'Exhaustive search via session cookies'}
                 </p>
               </div>
 
@@ -491,12 +558,12 @@ function AnalyzePage() {
 
       {/* Phase 2: Search Results - Profile Selection */}
       {searchResults && (
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">
+        <div className="bg-white rounded-[2rem] shadow-2xl shadow-blue-100/50 p-10 border border-slate-100">
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-slate-900 mb-3 tracking-tight">
               Select Your Profiles
             </h2>
-            <p className="text-slate-600">
+            <p className="text-slate-500 font-medium">
               Found {searchResults.total_profiles_found} profiles across {searchResults.platforms_searched.length} platforms. 
               Select the profiles that belong to you for analysis.
             </p>
@@ -543,16 +610,16 @@ function AnalyzePage() {
               const colors = platformObj ? COLOR_CLASSES[platformObj.color] : COLOR_CLASSES.slate;
               
               return (
-                <div key={platform} className="border border-slate-200 rounded-xl p-5 bg-slate-50">
-                  <h3 className={`text-lg font-semibold mb-4 flex items-center gap-2 ${colors.text}`}>
+                <div key={platform} className="border border-red-100 rounded-2xl p-6 bg-white">
+                  <h3 className={`text-xl font-bold mb-4 flex items-center gap-2 text-pink-600`}>
                     {platformEmojis[platform] || '🌐'} 
                     {platform.charAt(0).toUpperCase() + platform.slice(1)} 
-                    <span className="text-sm text-slate-500 font-normal">
+                    <span className="text-sm text-slate-400 font-bold">
                       ({profiles.length} {profiles.length === 1 ? 'profile' : 'profiles'})
                     </span>
                   </h3>
 
-                  <p className="text-xs text-slate-400 mb-3">Select 1 profile from this platform</p>
+                  <p className="text-[11px] font-bold text-blue-300 uppercase tracking-widest mb-6">Select 1 profile from this platform</p>
 
                   {profiles.length === 0 ? (
                     <p className="text-slate-500 italic text-sm">No profiles found on this platform</p>
@@ -567,20 +634,20 @@ function AnalyzePage() {
                           key={profile.profile_id}
                           onClick={() => handleProfileToggle(profile.profile_id, platform)}
                           className={`
-                            border-2 rounded-xl p-4 cursor-pointer transition-all duration-200
+                            border-2 rounded-2xl p-5 cursor-pointer transition-all duration-300 relative
                             ${isSelected
-                              ? `${colors.border} ${colors.bg} shadow-md`
-                              : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm'
+                              ? `border-pink-500 bg-white shadow-xl shadow-pink-100/50 ring-4 ring-pink-50/50`
+                              : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-lg'
                             }
                           `}
                         >
-                          <div className="flex items-start gap-3">
+                          <div className="flex items-center gap-4">
                             {/* Radio indicator */}
                             <div className={`
-                              flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 transition-colors
-                              ${isSelected ? 'border-blue-500 bg-blue-500' : 'border-slate-300 bg-white'}
+                              flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all
+                              ${isSelected ? 'border-blue-500 bg-blue-500 shadow-lg shadow-blue-200' : 'border-slate-200 bg-white'}
                             `}>
-                              {isSelected && <div className="w-2 h-2 rounded-full bg-white" />}
+                              {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-white" />}
                             </div>
 
                             {/* Profile Picture with initials fallback */}
@@ -592,31 +659,21 @@ function AnalyzePage() {
                             
                             {/* Profile Info */}
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-semibold text-slate-900 truncate">
+                              <h4 className="font-bold text-slate-900 truncate text-lg">
                                 {profile.display_name || profile.name || 'Unknown Name'}
                               </h4>
                               {profile.username && (
-                                <p className="text-sm text-slate-600">
+                                <p className="text-sm text-slate-500 font-medium">
                                   @{profile.username}
                                 </p>
                               )}
-                              {profile.bio && (
-                                <p className="text-xs text-slate-500 mt-1 line-clamp-2">
-                                  {profile.bio}
-                                </p>
-                              )}
-                              <div className="flex items-center gap-2 mt-2">
-                                {profile.location && (
-                                  <span className="text-xs text-slate-500">
-                                    📍 {profile.location}
-                                  </span>
-                                )}
-                                {profile.verified && (
-                                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${colors.bg} ${colors.text}`}>
+                              {profile.verified && (
+                                <div className="mt-1">
+                                  <Badge className="bg-pink-50 text-pink-600 border-none font-bold text-[10px] px-2.5 py-0">
                                     ✓ Verified
-                                  </span>
-                                )}
-                              </div>
+                                  </Badge>
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -631,36 +688,38 @@ function AnalyzePage() {
 
           {/* Analysis Options */}
           {selectedProfiles.size > 0 && (
-            <div className="mt-6 p-5 bg-blue-50 border border-blue-100 rounded-xl">
-              <h3 className="font-semibold text-slate-900 mb-4 flex items-center gap-2">
-                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                </svg>
+            <div className="mt-10 p-8 bg-[#f0f7ff] border border-blue-100 rounded-[1.5rem]">
+              <h3 className="font-bold text-slate-900 mb-6 flex items-center gap-2.5">
+                <Settings className="w-5 h-5 text-blue-600" />
                 Analysis Options
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={analysisOptions.detect_impersonations}
-                    onChange={(e) => setAnalysisOptions({...analysisOptions, detect_impersonations: e.target.checked})}
-                    className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <label className="flex items-center gap-4 cursor-pointer group">
+                  <div className="relative flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={analysisOptions.detect_impersonations}
+                      onChange={(e) => setAnalysisOptions({...analysisOptions, detect_impersonations: e.target.checked})}
+                      className="w-6 h-6 text-blue-600 rounded-md border-2 border-slate-300 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
                   <div>
-                    <span className="text-sm font-medium text-slate-900">Detect impersonations</span>
-                    <p className="text-xs text-slate-600 mt-0.5">Identify potential fake accounts</p>
+                    <span className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Detect impersonations</span>
+                    <p className="text-sm text-slate-500 font-medium">Identify potential fake accounts</p>
                   </div>
                 </label>
-                <label className="flex items-start gap-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={analysisOptions.extract_pii}
-                    onChange={(e) => setAnalysisOptions({...analysisOptions, extract_pii: e.target.checked})}
-                    className="mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
-                  />
+                <label className="flex items-center gap-4 cursor-pointer group">
+                  <div className="relative flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={analysisOptions.extract_pii}
+                      onChange={(e) => setAnalysisOptions({...analysisOptions, extract_pii: e.target.checked})}
+                      className="w-6 h-6 text-blue-600 rounded-md border-2 border-slate-300 focus:ring-blue-500 transition-all"
+                    />
+                  </div>
                   <div>
-                    <span className="text-sm font-medium text-slate-900">Extract PII</span>
-                    <p className="text-xs text-slate-600 mt-0.5">Find personal identifiable information</p>
+                    <span className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">Extract PII</span>
+                    <p className="text-sm text-slate-500 font-medium">Find personal identifiable information</p>
                   </div>
                 </label>
               </div>
@@ -668,30 +727,24 @@ function AnalyzePage() {
           )}
 
           {/* Analyze Button */}
-          <div className="mt-8 flex items-center justify-between">
-            <div className="text-sm text-slate-600">
-              <span className="font-semibold text-slate-900">{selectedProfiles.size}</span> profile{selectedProfiles.size !== 1 ? 's' : ''} selected
-              {selectedProfiles.size > 0 && (
-                <span className="ml-1 text-slate-400">({Array.from(selectedProfiles.keys()).join(', ')})</span>
-              )}
+          <div className="mt-12 flex items-center justify-between">
+            <div className="text-lg font-bold text-slate-900">
+              {selectedProfiles.size} profile selected <span className="text-slate-400 font-medium">({Array.from(selectedProfiles.keys()).join(', ')})</span>
             </div>
             <button
               onClick={handleAnalyze}
               disabled={isAnalyzing || selectedProfiles.size === 0}
               className={`
-                px-8 py-3 rounded-xl font-semibold text-white transition-all duration-200 flex items-center gap-2
+                px-10 py-4 rounded-xl font-bold text-lg text-white transition-all duration-300 flex items-center gap-3
                 ${isAnalyzing || selectedProfiles.size === 0
-                  ? 'bg-slate-400 cursor-not-allowed' 
-                  : 'bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl'
+                  ? 'bg-slate-300 cursor-not-allowed' 
+                  : 'bg-blue-600 hover:bg-blue-700 shadow-xl shadow-blue-200 hover:scale-[1.02] active:scale-[0.98]'
                 }
               `}
             >
               {isAnalyzing ? (
                 <>
-                  <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                  </svg>
+                  <Activity className="animate-pulse h-6 w-6" />
                   Analyzing...
                 </>
               ) : (
@@ -709,22 +762,26 @@ function AnalyzePage() {
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="sticky top-0 bg-blue-600 text-white p-6 border-b border-blue-700">
+            <div className="sticky top-0 bg-blue-600 text-white p-6 border-b border-blue-700 z-10">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <svg className="w-8 h-8 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+                  <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <Activity className="w-8 h-8 animate-pulse" />
+                  </div>
                   <div>
-                    <h2 className="text-2xl font-bold text-black mb-3">Digital Footprint Analysis</h2>
-                    <p className="text-blue-100 text-sm mt-0.5">Analyzing {selectedProfiles.size} profile{selectedProfiles.size !== 1 ? 's' : ''}...</p>
+                    <h2 className="text-2xl font-bold text-white tracking-tight">Digital Footprint Analysis</h2>
+                    <p className="text-blue-100 text-sm font-medium">Analyzing {selectedProfiles.size} profile{selectedProfiles.size !== 1 ? 's' : ''}...</p>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-4xl font-bold">
-                    {Math.floor(analysisProgress.elapsedSeconds / 60)}:{String(analysisProgress.elapsedSeconds % 60).padStart(2, '0')}
+                  <div className="text-3xl font-black text-white">
+                    {(() => {
+                      const mins = Math.floor(analysisProgress.elapsedSeconds / 60);
+                      const secs = analysisProgress.elapsedSeconds % 60;
+                      return `${mins}:${secs.toString().padStart(2, '0')}`;
+                    })()}
                   </div>
-                  <div className="text-blue-100 text-sm">Elapsed Time</div>
+                  <div className="text-[10px] font-black uppercase tracking-widest text-blue-200">Elapsed Time</div>
                 </div>
               </div>
             </div>
