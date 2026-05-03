@@ -692,6 +692,15 @@
       "email": "user@000webhost.com",
       "username": null,
       "timestamp": "2026-05-03T11:54:07.145549"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b5ebed0f043e027281418d42c5cafdd8dfdfffb3659575e84d68f5889676b9b2",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "user@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-03T12:00:31.877710"
     }
   ]
 }
