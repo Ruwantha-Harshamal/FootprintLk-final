@@ -1,6 +1,6 @@
 export const apiConfig = {
   baseURL: process.env.NEXT_PUBLIC_API_URL || "", // Empty for relative calls via Nginx
-  timeout: 60000,
+  timeout: 120000,
   
   endpoints: {
     // Authentication (MERN Service on port 8005)

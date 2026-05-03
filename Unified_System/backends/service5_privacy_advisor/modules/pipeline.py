@@ -62,6 +62,8 @@ class Pipeline:
     def __init__(self):
         # Shared vectorizer instance (loaded once)
         self._vectorizer = SemanticVectorizer()
+        self._vectorizer._ensure_model() # ✅ Pre-load model at startup
+        self._vectorizer.precompute_corpus_embeddings() # ✅ Pre-compute legal embeddings
         self._knowledge_base = LegalKnowledgeBase()
 
         # ── Core modules ──
