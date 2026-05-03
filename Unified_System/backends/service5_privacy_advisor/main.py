@@ -36,6 +36,7 @@ class AnalyzeRequest(BaseModel):
     description: str = ""
 
 @app.post("/analyze")
+@app.post("/api/advisor/analyze")
 def analyze(req: AnalyzeRequest):
     result = pipeline.run(
         tags=req.tags,
