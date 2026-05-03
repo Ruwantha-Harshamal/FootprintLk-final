@@ -1,0 +1,70 @@
+
+================================================================================
+📊 PRIVACY RISK ANALYSIS REPORT
+================================================================================
+
+📈 SUMMARY
+   Total Items Analyzed: 926
+   Average Risk Score: 71.04/100
+   Items Requiring Action: 831 (89.74%)
+
+⚠️  RISK DISTRIBUTION
+   🔴 CRITICAL: 215 items
+   🟠 HIGH: 616 items
+   🟡 MEDIUM: 95 items
+
+🔒 SENSITIVITY DISTRIBUTION
+   • CRITICAL: 71 items
+   • HIGH: 19 items
+   • MEDIUM: 241 items
+   • LOW: 595 items
+
+🔍 PII TYPES DETECTED
+   • api_key
+   • credentials_mention
+   • credit_card
+   • date
+   • email
+   • financial
+   • location
+   • numeric_id
+   • organization
+   • password_hash
+   • person_name
+   • phone
+
+🎯 TOP 10 HIGHEST RISKS
+   1. 8fit
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 11
+   2. AlienStealerLogs
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 10
+   3. Altenen
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 12
+   4. Apollo
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 10
+   5. AllegedATT
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 17
+   6. AtlasQuantum
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 9
+   7. Audi
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 9
+   8. Bell
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 10
+   9. BTSec
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 12
+   10. BloomsToday
+      Risk Score: 100.0/100 (CRITICAL)
+      PII Items: 9
+
+================================================================================
+Generated: 2025-11-26 12:02:58
+================================================================================

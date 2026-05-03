@@ -1,0 +1,178 @@
+{
+  "total_emails": 26,
+  "last_updated": "1764156941.3148477",
+  "email_index": {
+    "john.doe@gmail.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      },
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      },
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      },
+      {
+        "breach_name": "Dropbox",
+        "added_date": "2012-07-01"
+      }
+    ],
+    "jane.smith@yahoo.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "mike.wilson@hotmail.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "sarah.jones@outlook.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "test@adobe.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "admin@company.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "user123@example.com": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "employee@business.org": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      },
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "contact@website.net": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "info@startup.io": [
+      {
+        "breach_name": "Adobe",
+        "added_date": "2013-10-01"
+      }
+    ],
+    "webmaster@mysite.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "developer@freelance.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "admin@000webhost.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "user@hosting.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "test@website.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "support@company.com": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "sales@business.net": [
+      {
+        "breach_name": "000webhost",
+        "added_date": "2015-03-01"
+      }
+    ],
+    "professional@company.com": [
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "career@jobs.com": [
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "recruiter@hr.com": [
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "manager@enterprise.com": [
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "director@corporation.com": [
+      {
+        "breach_name": "LinkedIn",
+        "added_date": "2012-06-05"
+      }
+    ],
+    "user@cloud.com": [
+      {
+        "breach_name": "Dropbox",
+        "added_date": "2012-07-01"
+      }
+    ],
+    "storage@files.com": [
+      {
+        "breach_name": "Dropbox",
+        "added_date": "2012-07-01"
+      }
+    ],
+    "backup@data.com": [
+      {
+        "breach_name": "Dropbox",
+        "added_date": "2012-07-01"
+      }
+    ],
+    "sync@documents.com": [
+      {
+        "breach_name": "Dropbox",
+        "added_date": "2012-07-01"
+      }
+    ]
+  }
+}

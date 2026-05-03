@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "platform": "facebook",
+    "created_at": "2026-05-03T09:18:45.000000",
+    "version": "1.0"
+  },
+  "storageState": {
+    "cookies": [
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1810329297.908193,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "datr",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "0RbYaeRX8uoI74b6Y-1o7niR"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1785556016.282929,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "fr",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1qsaAbKA17aAinOc1.AWctjDrA9B0OYTVedD9qe8Nk8GXCbGoEb6a9N9RXqJL6lURv_i0.Bp9sUv..AAA.0.0.Bp9sUv.AWegsPlnvj6xo2wU0YeckcaLIts"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1809316016.283111,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "xs",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "13%3AW4T6KtYdSLN9ig%3A2%3A1777769369%3A-1%3A-1%3A%3AAcy50EzW61HNgqo4cJKY12YVAoNP3unAkffwH422Vg"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1809316016.282703,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "c_user",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "61587829168393"
+      },
+      {
+        "domain": ".facebook.com",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "presence",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": true,
+        "storeId": null,
+        "value": "C%7B%22t3%22%3A%5B%5D%2C%22utc3%22%3A1777769376694%2C%22v%22%3A1%7D"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1778374176,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "dpr",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1.5"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1812329371.72622,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "sb",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "0xbYaczRP7TTUjgV7zd8KAqH"
+      },
+      {
+        "domain": ".facebook.com",
+        "expirationDate": 1778374176,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "wd",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1280x585"
+      }
+    ],
+    "origins": []
+  }
+}

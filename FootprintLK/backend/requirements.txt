@@ -1,0 +1,81 @@
+# =============================================================================
+# DIGITAL FOOTPRINT ANALYZER - BACKEND DEPENDENCIES
+# =============================================================================
+# Python dependencies for the FastAPI backend application.
+# Install with: pip install -r requirements.txt
+#
+# ⚠️  CRITICAL: Python 3.11.9 REQUIRED for Playwright compatibility
+# Python 3.13 has breaking changes that prevent Playwright from working
+# Use Python 3.11.9 for guaranteed stability and compatibility
+#
+# After installing requirements, run: playwright install chromium
+# =============================================================================
+
+# Python version requirement (enforced via .python-version file)
+# python_requires = "==3.11.9"  # This is not a valid pip syntax, just a comment
+
+# -----------------------------------------------------------------------------
+# Web Framework
+# -----------------------------------------------------------------------------
+fastapi>=0.109.0          # Modern async web framework
+uvicorn[standard]>=0.27.0 # ASGI server for FastAPI
+pydantic>=2.5.0           # Data validation and settings management
+pydantic-settings>=2.1.0  # Pydantic settings support
+
+# -----------------------------------------------------------------------------
+# NLP and Text Processing
+# -----------------------------------------------------------------------------
+spacy>=3.7.0              # NLP library for NER
+# Note: Install spaCy model separately:
+# python -m spacy download en_core_web_sm
+
+# -----------------------------------------------------------------------------
+# Indic NLP Processing (Phase 2 - Hybrid Transliteration)
+# -----------------------------------------------------------------------------
+indic-nlp-library>=0.91   # Indic language NLP library for transliteration
+morfessor>=2.0.6          # Morphological segmentation (dependency for indic-nlp)
+
+# -----------------------------------------------------------------------------
+# Development & Testing
+# -----------------------------------------------------------------------------
+pytest>=7.4.0             # Testing framework
+pytest-asyncio>=0.23.0    # Async test support
+httpx>=0.27.0             # Async HTTP client for testing and profile checking
+
+# -----------------------------------------------------------------------------
+# Fuzzy Matching (Phase 2)
+# -----------------------------------------------------------------------------
+rapidfuzz>=3.6.0          # High-performance fuzzy string matching
+
+# -----------------------------------------------------------------------------
+# Real-time Updates (Phase 5)
+# -----------------------------------------------------------------------------
+# Note: No Redis caching - user data is never stored (privacy policy)
+websockets>=12.0          # WebSocket support for real-time updates
+
+# -----------------------------------------------------------------------------
+# HTML Parsing (Phase 3 - Profile Data Collection)
+# -----------------------------------------------------------------------------
+beautifulsoup4>=4.12.0    # HTML parsing for profile data extraction
+lxml>=5.1.0               # Fast XML/HTML parser backend for BeautifulSoup
+
+# -----------------------------------------------------------------------------
+# PDF Generation (Enhanced Report Presentation)
+# -----------------------------------------------------------------------------
+reportlab>=4.0.0          # PDF report generation
+
+# -----------------------------------------------------------------------------
+# Browser Automation (OSINT Data Collection)
+# -----------------------------------------------------------------------------
+# Updated to latest stable version compatible with Python 3.12
+# After installing requirements, run: playwright install chromium
+playwright>=1.42.0        # Headless browser automation for OSINT
+playwright-stealth>=1.0.0 # Stealth plugin to avoid detection
+
+# -----------------------------------------------------------------------------
+# Utilities
+# -----------------------------------------------------------------------------
+python-multipart>=0.0.6   # Form data parsing
+python-dotenv>=1.0.0      # Environment variable loading
+python-json-logger>=2.0.7 # Structured JSON logging
+

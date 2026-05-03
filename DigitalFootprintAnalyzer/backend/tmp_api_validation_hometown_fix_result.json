@@ -1,0 +1,18 @@
+{
+  "health_status": "healthy",
+  "search_id": "PS-0487974C",
+  "profile_id": "facebook_tharushi.amunugama",
+  "pii_count": 5,
+  "noisy_location_items": 0,
+  "noisy_category_items": 0,
+  "placeholder_education_items": 0,
+  "quote_workplace_items": 0,
+  "pii_types": {
+    "education": 1,
+    "full_name": 1,
+    "location": 1,
+    "username": 1,
+    "workplace": 1
+  },
+  "error": null
+}

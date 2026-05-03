@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Search - Privacy Risk Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cyber-theme.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-transition">
+    <div class="matrix-bg"></div>
+    <div class="circuit-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt"></i> PRIVACY RISK ANALYZER
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/search">
+                            <i class="fas fa-search"></i> Search
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bulk">
+                            <i class="fas fa-file-excel"></i> Bulk Upload
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container-cyber">
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="cyber-card">
+                    <h1><i class="fas fa-user-shield"></i> PERSONAL DATA SEARCH</h1>
+                    <p class="text-secondary">Search for your personal information in data breaches</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Search Form -->
+        <div class="row mt-4">
+            <div class="col-md-8 offset-md-2">
+                <div class="cyber-card">
+                    <h3><i class="fas fa-search"></i> Enter Your Information</h3>
+                    <p class="text-secondary mb-4">Provide at least one identifier to search</p>
+                    
+                    <form id="searchForm">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" class="form-control form-control-cyber" id="email" 
+                                   placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" class="form-control form-control-cyber" id="username" 
+                                   placeholder="your_username">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i> Phone Number
+                            </label>
+                            <input type="text" class="form-control form-control-cyber" id="phone" 
+                                   placeholder="+1234567890">
+                        </div>
+                        
+                        <div id="error-alert" class="alert alert-danger alert-cyber" style="display: none;"></div>
+                        
+                        <button type="submit" class="btn btn-cyber btn-cyber-green w-100">
+                            <i class="fas fa-search"></i> SEARCH BREACHES
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading -->
+        <div id="loading" style="display: none;">
+            <div class="cyber-spinner"></div>
+            <p class="text-center text-secondary">Scanning breach database...</p>
+        </div>
+        
+        <!-- Results -->
+        <div id="results" style="display: none;">
+            <!-- Risk Summary -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="cyber-card">
+                        <h2><i class="fas fa-exclamation-triangle"></i> RISK ASSESSMENT</h2>
+                        <div class="row mt-4">
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <div class="stat-number" id="breaches-found">0</div>
+                                    <div class="stat-label">Breaches Found</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <div class="stat-number" style="color: var(--neon-purple);" id="total-exposed">0</div>
+                                    <div class="stat-label">Data Types Exposed</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <div class="stat-number" style="color: var(--warning);" id="overall-risk">0</div>
+                                    <div class="stat-label">Risk Score</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-box">
+                                    <div id="risk-level-badge"></div>
+                                    <div class="stat-label">Risk Level</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Breach Timeline -->
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <div class="cyber-card">
+                        <h3><i class="fas fa-history"></i> BREACH TIMELINE</h3>
+                        <div class="table-responsive mt-3">
+                            <table class="cyber-table">
+                                <thead>
+                                    <tr>
+                                        <th>Breach Name</th>
+                                        <th>Date</th>
+                                        <th>Risk</th>
+                                        <th>Exposed Data</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="breach-timeline"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recommendations -->
+            <div class="row mt-4 mb-5">
+                <div class="col-md-12">
+                    <div class="cyber-card">
+                        <h3><i class="fas fa-lightbulb"></i> SECURITY RECOMMENDATIONS</h3>
+                        <div id="recommendations" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/search.js') }}"></script>
+</body>
+</html>

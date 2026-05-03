@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Test User",
+    "email": "local@example.com",
+    "password": "$2a$10$qG4qGhPICsZ6Cj3Dolcrr.eSuo7WjNfjd0TOyvXN20tU7W1vCaFny",
+    "_id": "1777743553776",
+    "id": "1777743553776",
+    "role": "user",
+    "paymentStatus": "unpaid",
+    "featureUsage": {
+      "breach-detection": 0,
+      "social-media": 0,
+      "image-search": 0,
+      "risk-scoring": 0,
+      "privacy-advisor": 0
+    },
+    "createdAt": "2026-05-02T17:39:13.776Z"
+  },
+  {
+    "_id": "69f60439c1df67bcaf8a8058",
+    "id": "69f60439c1df67bcaf8a8058",
+    "name": "admin",
+    "email": "admin@gmail.com",
+    "password": "$2a$10$wJyYp/l8Q/BtHp0tGV/r7uygz6u/1d2KkPC9mfBxkRvYJyqhIn5Gu",
+    "role": "admin",
+    "paymentStatus": "paid",
+    "featureUsage": {},
+    "createdAt": "2026-05-02T14:03:37.470Z"
+  },
+  {
+    "name": "Ruwantha Harshamal",
+    "email": "ruwan@gmail.com",
+    "password": "$2a$10$DlxIgLbx4n60VfsJj8mW4eU8zo40Y8TXObIH6vKcV0MvVBf/WzXL.",
+    "_id": "1777778503911",
+    "id": "1777778503911",
+    "role": "user",
+    "paymentStatus": "unpaid",
+    "featureUsage": {},
+    "createdAt": "2026-05-03T03:21:43.911Z"
+  },
+  {
+    "name": "Test User",
+    "email": "test@example.com",
+    "password": "$2a$10$/HBndO2w0wTu5FGBthOhM.onXeNMWsUa4XA0nGRYmev3ZrE/K3gS.",
+    "_id": "1777784381621",
+    "id": "1777784381621",
+    "role": "user",
+    "paymentStatus": "unpaid",
+    "featureUsage": {},
+    "createdAt": "2026-05-03T04:59:41.621Z"
+  },
+  {
+    "name": "Test User",
+    "email": "user@000webhost.com",
+    "password": "$2a$10$Gbq0EcLzHKDdE7r3yedgLuyHfNSFfJvKDYb/BrPas6Lfiu2doB9da",
+    "_id": "1777786831094",
+    "id": "1777786831094",
+    "role": "user",
+    "paymentStatus": "unpaid",
+    "featureUsage": {},
+    "createdAt": "2026-05-03T05:40:31.094Z"
+  }
+]

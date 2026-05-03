@@ -1,0 +1,2 @@
+"use client";
+// No, this is Python. I keep forgetting.

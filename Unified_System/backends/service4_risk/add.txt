@@ -1,0 +1,6 @@
+user@000webhost.com - 15M accounts, plain text passwords
+player@1win.com - 96M accounts, recent breach
+artist@500px.com - 15M accounts
+fitness@8fit.com - 15M accounts
+test@adobe.com - Your original test
+safe-user-2025@fake.com

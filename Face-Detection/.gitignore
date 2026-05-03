@@ -1,0 +1,49 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Database files (contain scraped data - do not upload)
+data/database/*.db
+data/database/*.db-journal
+data/database/*.db-wal
+
+# FAISS index (large binary, rebuild from DB)
+data/faiss_index/*.bin
+
+# Uploads
+data/uploads/*
+User/backend/uploads/*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+
+# Keras/TensorFlow model cache
+*.h5
+
+# Gemini/Agent files
+.gemini/

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Privacy Risk Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cyber-theme.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="page-transition">
+    <div class="matrix-bg"></div>
+    <div class="circuit-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt"></i> PRIVACY RISK ANALYZER
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/search">
+                            <i class="fas fa-search"></i> Search
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bulk">
+                            <i class="fas fa-file-excel"></i> Bulk Upload
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/admin">
+                            <i class="fas fa-cog"></i> Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container-cyber">
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="cyber-card">
+                    <h1><i class="fas fa-cog"></i> ADMIN CONTROL PANEL</h1>
+                    <p class="text-secondary">Manage crawlers and monitor system performance</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Crawler Control -->
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <div class="cyber-card glow-effect">
+                    <h3><i class="fas fa-spider"></i> DATA CRAWLER</h3>
+                    <p class="text-secondary">Update breach database with latest data from HIBP, Pastebin, GitHub, and Dark Web sources</p>
+                    
+                    <div class="mt-4">
+                        <button id="runCrawlerBtn" class="btn btn-cyber btn-cyber-green" onclick="runCrawler()">
+                            <i class="fas fa-play"></i> RUN CRAWLER
+                        </button>
+                        <button id="stopCrawlerBtn" class="btn btn-cyber btn-cyber-danger ms-2" style="display: none;">
+                            <i class="fas fa-stop"></i> STOP
+                        </button>
+                    </div>
+                    
+                    <!-- Progress -->
+                    <div id="crawler-progress" class="mt-4" style="display: none;">
+                        <div class="progress-cyber">
+                            <div id="progress-bar" class="progress-bar-cyber" style="width: 0%;">0%</div>
+                        </div>
+                        <p class="mt-2 text-secondary" id="crawler-status">Initializing...</p>
+                    </div>
+                    
+                    <!-- Results -->
+                    <div id="crawler-results" class="alert alert-success alert-cyber mt-3" style="display: none;">
+                        <i class="fas fa-check-circle"></i> <span id="crawler-result-text"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="cyber-card">
+                    <h4><i class="fas fa-clock"></i> Last Run</h4>
+                    <p class="text-secondary" id="last-run">
+                        {{ crawler_status.last_run|default('Never') }}
+                    </p>
+                    
+                    <h4 class="mt-4"><i class="fas fa-database"></i> Items Collected</h4>
+                    <p class="text-secondary" id="items-collected">
+                        {{ crawler_status.breaches_collected|default('0') }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Database Statistics -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="cyber-card">
+                    <h3><i class="fas fa-chart-bar"></i> DATABASE STATISTICS</h3>
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number">{{ stats.total_breaches|default('0') }}</div>
+                                <div class="stat-label">Total Breaches</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number" style="color: var(--neon-purple);">
+                                    {{ (stats.total_breached_accounts|default(0) / 1000000)|round(1) }}M
+                                </div>
+                                <div class="stat-label">Breached Accounts</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number" style="color: var(--neon-blue);">
+                                    {{ stats.unique_data_classes|default('0') }}
+                                </div>
+                                <div class="stat-label">Data Classes</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-box">
+                                <div class="stat-number" style="color: var(--warning);">
+                                    {{ stats.average_risk|default('0') }}
+                                </div>
+                                <div class="stat-label">Avg Risk Score</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Sources -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="cyber-card">
+                    <h3><i class="fas fa-server"></i> DATA SOURCES</h3>
+                    <div class="table-responsive mt-3">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Source</th>
+                                    <th>Status</th>
+                                    <th>Type</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Have I Been Pwned (HIBP)</strong></td>
+                                    <td><i class="fas fa-circle" style="color: var(--success);"></i> Active</td>
+                                    <td>API</td>
+                                    <td>{{ stats.last_updated|default('Unknown') }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pastebin</strong></td>
+                                    <td><i class="fas fa-circle" style="color: var(--success);"></i> Active</td>
+                                    <td>Web Scraper</td>
+                                    <td>{{ stats.last_updated|default('Unknown') }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GitHub</strong></td>
+                                    <td><i class="fas fa-circle" style="color: var(--success);"></i> Active</td>
+                                    <td>API</td>
+                                    <td>{{ stats.last_updated|default('Unknown') }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dark Web (.onion)</strong></td>
+                                    <td><i class="fas fa-circle" style="color: var(--warning);"></i> Standby</td>
+                                    <td>Tor Spider</td>
+                                    <td>{{ stats.last_updated|default('Unknown') }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- System Info -->
+        <div class="row mt-4 mb-5">
+            <div class="col-md-12">
+                <div class="cyber-card">
+                    <h3><i class="fas fa-info-circle"></i> SYSTEM INFORMATION</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <p><strong>Database File:</strong></p>
+                            <p class="text-secondary" style="font-size: 0.85rem;">data/raw/breach_database.json</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>Search Index:</strong></p>
+                            <p class="text-secondary" style="font-size: 0.85rem;">data/raw/search_index.json</p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong>Python Version:</strong></p>
+                            <p class="text-secondary" style="font-size: 0.85rem;">3.13.5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

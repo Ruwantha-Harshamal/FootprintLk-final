@@ -1,0 +1,58 @@
+{
+  "searches": [
+    {
+      "query_type": "personal_search",
+      "query_hash": "b4126d8fa0f075a3c84409de668d50d9279ae1c366c7cae3c9654a3fbdcc7fc0",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": null,
+      "timestamp": "2025-11-26T16:48:30.266368"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b4126d8fa0f075a3c84409de668d50d9279ae1c366c7cae3c9654a3fbdcc7fc0",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": null,
+      "timestamp": "2025-11-26T16:48:33.514074"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "f559df004e385be2cc35dddbce94debc3c8414eacfa90e7dd4d3f5e10d606e98",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": "blackprince2002",
+      "timestamp": "2025-11-26T16:48:46.802874"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "f559df004e385be2cc35dddbce94debc3c8414eacfa90e7dd4d3f5e10d606e98",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": "blackprince2002",
+      "timestamp": "2025-11-26T16:48:47.636784"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "f559df004e385be2cc35dddbce94debc3c8414eacfa90e7dd4d3f5e10d606e98",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": "blackprince2002",
+      "timestamp": "2025-11-26T16:48:48.689871"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "f559df004e385be2cc35dddbce94debc3c8414eacfa90e7dd4d3f5e10d606e98",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "shamodpasindu@gmail.com",
+      "username": "blackprince2002",
+      "timestamp": "2025-11-26T16:48:49.891152"
+    }
+  ]
+}

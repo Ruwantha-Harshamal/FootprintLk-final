@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "platform": "instagram",
+    "created_at": "2026-05-03T09:19:47.000000",
+    "version": "1.0"
+  },
+  "storageState": {
+    "cookies": [
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1805850223.811951,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "datr",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "br6Taa1wSZXOGWsmAxCscNke"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1802826266.189002,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ig_nrcb",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1785555953.736227,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ds_user_id",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "49402271203"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1812339953.735055,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "csrftoken",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "TILLGmBQlVwRpGu0q3DyzJPu2wEo8LEd"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1802826268.233726,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "ig_did",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "FDF8E911-086C-467F-BDFE-CD4619700202"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1778374103,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "wd",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1280x585"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1805850266,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "mid",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "aZO-bwALAAFkGBXhDRkNcUQJOlCo"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1809305131.508826,
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "sessionid",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "49402271203%3AFvxioUVoCDEFNw%3A8%3AAYinvWWU3MNeKHYTjHBD_Ei9PPXAbImQmvBSms1lmg"
+      },
+      {
+        "domain": ".instagram.com",
+        "expirationDate": 1778374103,
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "dpr",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "1.5"
+      },
+      {
+        "domain": ".instagram.com",
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "rur",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": true,
+        "session": true,
+        "storeId": null,
+        "value": "\"CCO\\05449402271203\\0541809315953:01fedf16ab81ecb88127a138386b5816146eaea774baab20e55d053e08537662a9103c59\""
+      }
+    ],
+    "origins": []
+  }
+}
