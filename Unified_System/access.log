@@ -701,3 +701,7 @@
 127.0.0.1 - - [03/May/2026:11:54:07 +0530] "POST /api/risk/api/search HTTP/1.1" 200 3022 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 127.0.0.1 - - [03/May/2026:11:54:08 +0530] "OPTIONS /api/risk/api/crawler-status HTTP/1.1" 200 0 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 127.0.0.1 - - [03/May/2026:11:54:08 +0530] "GET /api/risk/api/crawler-status HTTP/1.1" 200 116 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:57:09 +0530] "OPTIONS /api/risk/api/statistics HTTP/1.1" 200 0 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:57:09 +0530] "OPTIONS /api/risk/api/statistics HTTP/1.1" 200 0 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:57:09 +0530] "GET /api/risk/api/statistics HTTP/1.1" 200 8977 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:57:09 +0530] "GET /api/risk/api/statistics HTTP/1.1" 200 8977 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
