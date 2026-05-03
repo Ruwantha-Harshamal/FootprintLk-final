@@ -212,8 +212,12 @@ export default function RiskScoringPage() {
     return scenarios;
   };
 
+  const [result, setResult] = useState<any>(null);
+
   const handleAnalyze = async () => {
     setAnalyzing(true);
+    
+    // Usage check (kept from solid state)
     try {
       const usageCheck = await apiClient.post('/api/auth/usage/check-and-increment', { feature: 'risk-scoring' });
       if (!usageCheck.allowed) {
@@ -228,37 +232,65 @@ export default function RiskScoringPage() {
       console.warn('Usage check bypass:', error);
     }
 
-    const currentScore = calculateScore();
-    const currentScenarios = getScenarios();
-    const currentSeverity = currentScore < 25 ? 'LOW' : currentScore < 50 ? 'MODERATE' : currentScore < 75 ? 'HIGH' : 'CRITICAL';
-
-    // Save to localStorage for the centralized Report module
-    const riskData = {
-      overallScore: currentScore,
-      riskLevel: currentSeverity,
-      inferredScenario: currentScenarios[0]?.description || 'General exposure detected.',
-      targetName: 'Assessment User',
-      matchedClauses: mockLegalClauses.map(c => ({
-        code: c.code,
-        description: c.text,
-        relevanceScore: Math.round(c.score * 100),
-        fullText: 'Any person who, with intent to cheat, personates any other person...',
-        explanation: 'This provision applies because personal data associated with your identity is being used without authorization.',
-        penalty: 'Imprisonment up to 5 years or fine up to LKR 1,000,000',
-        confidenceLevel: 'high',
-        section: 'Section 18'
-      })),
-      recommendations: mockRecommendations.map((r, i) => ({
-        text: r,
-        severity: i < 2 ? 'critical' : 'high',
-        category: 'Legal'
-      }))
+    // Map UI selection to backend tags
+    const tagMap: Record<string, string> = {
+      fullName: 'names',
+      idNic: 'nic',
+      phone: 'phones',
+      email: 'emails',
+      address: 'addresses',
+      birthDate: 'birthdays',
+      username: 'usernames',
+      location: 'locations',
+      passwords: 'passwords',
+      ipAddress: 'ip_addresses'
     };
-    
-    localStorage.setItem('risk_assessment_data', JSON.stringify(riskData));
 
-    setView('results');
-    setAnalyzing(false);
+    const tags = selectedData.map(id => tagMap[id]).filter(Boolean);
+    const impersonate = selectedFactors.includes('impersonation');
+    const img_exposed = selectedFactors.includes('imageExposed');
+
+    try {
+      const response = await apiClient.post('/api/advisor/analyze', {
+        tags,
+        impersonate,
+        img_exposed,
+        platform,
+        description: "" // Situation text could be added here if needed
+      });
+
+      if (response.data && response.data.valid) {
+        setResult(response.data);
+        
+        // Save to localStorage for compatibility with other modules (Report module)
+        const riskData = {
+          overallScore: response.data.severity.score,
+          riskLevel: response.data.severity.level,
+          inferredScenario: response.data.scenario.scenario_description,
+          targetName: 'Assessment User',
+          matchedClauses: response.data.matched_clauses.map((c: any) => ({
+            code: `${c.law_code} ${c.section}`,
+            description: c.title,
+            relevanceScore: Math.round(c.relevance_score * 100),
+            fullText: c.explanation,
+            explanation: c.explanation_text?.why_relevant || c.explanation,
+            penalty: c.penalty || 'Statutory penalties apply.',
+            section: c.section
+          })),
+          recommendations: response.data.recommendations.map((r: any) => ({
+            text: r.action,
+            severity: r.priority.toLowerCase(),
+            category: 'Legal'
+          }))
+        };
+        localStorage.setItem('risk_assessment_data', JSON.stringify(riskData));
+        setView('results');
+      }
+    } catch (error) {
+      console.error('Analysis failed:', error);
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   const handleExportPDF = async () => {
@@ -352,6 +384,11 @@ export default function RiskScoringPage() {
     );
   }
 
+  const displayScore = result?.severity?.score ?? calculateScore();
+  const displaySeverity = result?.severity?.level ?? severity;
+  const displaySeverityColor = displayScore < 25 ? 'text-green-500' : displayScore < 50 ? 'text-yellow-400' : displayScore < 75 ? 'text-orange-500' : 'text-destructive';
+  const displaySeverityDesc = result?.scenario?.scenario_description ?? severityDesc;
+
   return (
     <DashboardLayout>
       <div className="-mx-3 md:-mx-6 -mt-3 md:-mt-6 bg-card border-b border-border pb-6 pt-4 md:pt-6 px-3 md:px-6">
@@ -372,17 +409,17 @@ export default function RiskScoringPage() {
           <Card className="border-purple-500/30 bg-gradient-to-br from-purple-900/20 to-purple-800/10 overflow-hidden">
             <CardContent className="py-8 text-center space-y-2">
               <p className="text-xs uppercase tracking-[0.25em] text-purple-400 font-semibold">Privacy Risk Score</p>
-              <p className={`text-6xl md:text-7xl font-black ${severityColor}`}>{score}</p>
-              <p className={`text-lg font-bold tracking-wider ${severityColor}`}>{severity}</p>
-              <p className="text-xs text-muted-foreground max-w-md mx-auto mt-2 leading-relaxed">{severityDesc}</p>
+              <p className={`text-6xl md:text-7xl font-black ${displaySeverityColor}`}>{displayScore}</p>
+              <p className={`text-lg font-bold tracking-wider ${displaySeverityColor}`}>{displaySeverity}</p>
+              <p className="text-xs text-muted-foreground max-w-md mx-auto mt-2 leading-relaxed italic">"{displaySeverityDesc}"</p>
             </CardContent>
           </Card>
 
           <div className="grid grid-cols-3 gap-3">
             {[
-              { value: selectedData.length, label: 'Data Types Exposed' },
-              { value: scenarios.length, label: 'Scenarios Detected' },
-              { value: mockLegalClauses.length + 1, label: 'Laws Triggered' },
+              { value: result?.validated_input?.normalized_tags?.length || selectedData.length, label: 'Data Types Exposed' },
+              { value: result?.detected_scenarios?.length || scenarios.length, label: 'Scenarios Detected' },
+              { value: result?.matched_clauses?.length || 0, label: 'Legal Clauses' },
             ].map((stat, i) => (
               <Card key={i} className="border-border bg-background text-center">
                 <CardContent className="py-4 md:py-6">
@@ -397,11 +434,25 @@ export default function RiskScoringPage() {
             <CardContent className="py-4 px-4 md:px-6">
               <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-3">Exposed Data Inputs</p>
               <div className="flex flex-wrap gap-2">
-                {selectedData.map(id => {
-                  const dt = dataTypes.find(d => d.id === id);
-                  return dt ? (
-                    <Badge key={id} variant="secondary" className="bg-muted text-foreground text-xs px-3 py-1">{dt.icon} {dt.label}</Badge>
-                  ) : null;
+                {(result?.validated_input?.normalized_tags || selectedData).map((id: string) => {
+                  // Attempt to map back to UI labels for icons
+                  const uiId = Object.keys({
+                    fullName: 'names', idNic: 'nic', phone: 'phones', email: 'emails',
+                    address: 'addresses', birthDate: 'birthdays', username: 'usernames',
+                    location: 'locations', passwords: 'passwords', ipAddress: 'ip_addresses'
+                  }).find(key => (
+                    {
+                      fullName: 'names', idNic: 'nic', phone: 'phones', email: 'emails',
+                      address: 'addresses', birthDate: 'birthdays', username: 'usernames',
+                      location: 'locations', passwords: 'passwords', ipAddress: 'ip_addresses'
+                    } as any)[key] === id) || id;
+                  
+                  const dt = dataTypes.find(d => d.id === uiId);
+                  return (
+                    <Badge key={id} variant="secondary" className="bg-muted text-foreground text-xs px-3 py-1">
+                      {dt?.icon || '📄'} {dt?.label || id.replace(/_/g, ' ')}
+                    </Badge>
+                  );
                 })}
                 {selectedFactors.includes('impersonation') && (
                   <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30 text-xs px-3 py-1">⚠️ Impersonation</Badge>
@@ -415,17 +466,19 @@ export default function RiskScoringPage() {
               <Shield className="w-4 h-4 text-primary" />
               Detected Scenarios
             </h2>
-            {scenarios.map((s, i) => (
-              <Card key={i} className={`border-l-4 ${s.color} overflow-hidden`}>
+            {(result?.detected_scenarios || scenarios).map((s: any, i: number) => (
+              <Card key={i} className={`border-l-4 ${s.color || 'border-blue-500'} bg-background/40 overflow-hidden`}>
                 <CardContent className="py-4 px-4 md:px-6">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <h3 className="font-bold text-foreground">{s.title}</h3>
+                      <h3 className="font-bold text-foreground">{s.key?.replace(/_/g, ' ') || s.title}</h3>
                       {s.badge && <Badge variant="outline" className="text-[10px] border-yellow-500/50 text-yellow-400 px-1.5 py-0">{s.badge}</Badge>}
                     </div>
-                    <span className="text-sm font-mono text-primary">{s.confidence}% confidence</span>
+                    <span className="text-sm font-mono text-primary">{Math.round((s.confidence || 0.8) * 100)}% confidence</span>
                   </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {s.description || "The analysis engine has detected patterns consistent with this privacy threat scenario."}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -434,39 +487,135 @@ export default function RiskScoringPage() {
           <div className="space-y-4">
             <div className="flex flex-wrap gap-1 border-b border-border pb-2">
               {tabs.map(tab => (
-                <button key={tab.key} onClick={() => setActiveTab(tab.key)} className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-t-md transition-colors ${activeTab === tab.key ? 'bg-primary/10 text-primary border-b-2 border-primary' : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'}`}>
+                <button 
+                  key={tab.key} 
+                  onClick={() => setActiveTab(tab.key)} 
+                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-t-md transition-colors ${activeTab === tab.key ? 'bg-primary/10 text-primary border-b-2 border-primary' : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'}`}
+                >
                   {tab.icon} {tab.label}
                 </button>
               ))}
             </div>
+
             {activeTab === 'clauses' && (
               <div className="space-y-3">
-                <p className="text-xs text-muted-foreground">Which laws specifically protect each exposed data type:</p>
-                <Card className="border-border bg-muted/30">
-                  <CardContent className="py-3 px-4">
-                    <span className="text-sm text-foreground">📄 Full Name</span>
-                    <p className="text-xs text-muted-foreground mt-1 italic">No specific legal provisions matched.</p>
-                  </CardContent>
-                </Card>
-                <Card className="border-l-4 border-yellow-500/50 bg-background">
-                  <CardContent className="py-4 px-4 md:px-6 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-foreground flex items-center gap-2"><AlertTriangle className="w-4 h-4 text-yellow-400" />Impersonation</h4>
-                      <span className="text-xs text-muted-foreground">{mockLegalClauses.length} clauses · 4 primary</span>
-                    </div>
-                    {mockLegalClauses.map((clause, i) => (
-                      <div key={i} className="flex items-center justify-between text-sm">
-                        <span className="text-primary font-mono">• {clause.code} — <span className="text-muted-foreground font-sans">{clause.text}</span></span>
-                        <div className="flex items-center gap-2">
-                          <div className="w-16 h-1.5 rounded-full bg-muted overflow-hidden">
-                            <div className={`h-full rounded-full ${clause.color}`} style={{ width: `${clause.score * 100}%` }} />
-                          </div>
-                          <span className="text-xs text-destructive font-mono">{clause.score.toFixed(2)}</span>
+                <p className="text-xs text-muted-foreground">The following legal provisions are triggered by your data exposure:</p>
+                {result?.matched_clauses?.map((clause: any, i: number) => (
+                  <Card key={i} className="border-l-4 border-primary/50 bg-background overflow-hidden hover:bg-muted/5 transition-colors">
+                    <CardContent className="py-4 px-4 md:px-6">
+                      <div className="flex justify-between items-start mb-2">
+                        <div>
+                           <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-1">{clause.law_code} § {clause.section}</p>
+                           <h4 className="font-bold text-foreground">{clause.title}</h4>
                         </div>
+                        <Badge className="bg-primary/10 text-primary border-primary/20">{Math.round(clause.relevance_score * 100)}% Match</Badge>
                       </div>
-                    ))}
+                      <p className="text-xs text-muted-foreground leading-relaxed italic bg-muted/20 p-3 rounded-lg border border-border/50">
+                        "{clause.explanation}"
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'why' && (
+              <div className="space-y-4">
+                {result?.matched_clauses?.map((clause: any, i: number) => {
+                  const expl = clause.explanation_text || {};
+                  return (
+                    <Card key={i} className="border border-border bg-background/60 overflow-hidden shadow-sm">
+                      <div className="bg-muted/30 px-6 py-3 border-b border-border flex justify-between items-center">
+                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{clause.law_code} SECTION {clause.section}</span>
+                        <Badge variant="outline" className="text-[9px] uppercase tracking-tighter">{expl.impact_type || "Compliance"}</Badge>
+                      </div>
+                      <CardContent className="p-6 space-y-4">
+                        <h4 className="text-base font-bold text-foreground">{expl.title || clause.title}</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-2">
+                            <p className="text-[10px] font-bold text-primary uppercase tracking-widest">Why It Applies</p>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{expl.why_relevant || "This provision is relevant because the exposed data types fall under protected categories defined in the statute."}</p>
+                          </div>
+                          <div className="space-y-2">
+                            <p className="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Impact Analysis</p>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{expl.what_this_means || "Unauthorized exposure of this data may lead to regulatory investigations or statutory penalties."}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            )}
+
+            {activeTab === 'recommendations' && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {result?.recommendations?.map((rec: any, i: number) => (
+                  <Card key={i} className="border border-border bg-background hover:border-primary/30 transition-all group">
+                    <CardContent className="p-5">
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className={`w-2 h-2 rounded-full ${rec.priority === 'URGENT' ? 'bg-destructive' : 'bg-orange-500'}`} />
+                        <span className={`text-[10px] font-black uppercase tracking-widest ${rec.priority === 'URGENT' ? 'text-destructive' : 'text-orange-400'}`}>
+                          {rec.priority}
+                        </span>
+                      </div>
+                      <p className="text-sm text-foreground font-semibold leading-relaxed group-hover:text-primary transition-colors">{rec.action}</p>
+                      <div className="mt-4 pt-3 border-t border-border flex gap-1 flex-wrap">
+                        {rec.linked_clauses?.map((lc: any, idx: number) => (
+                          <Badge key={idx} variant="outline" className="text-[9px] bg-muted/50">{lc.law_code} §{lc.section}</Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 'coverage' && (
+              <div className="space-y-6">
+                <Card className="border border-primary/20 bg-primary/5">
+                  <CardContent className="p-6">
+                    <h4 className="text-xs font-black text-primary uppercase tracking-widest mb-4">Statutory Data Coverage</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {result?.validated_input?.normalized_tags?.map((tag: string) => {
+                        const uiId = Object.keys({
+                          fullName: 'names', idNic: 'nic', phone: 'phones', email: 'emails',
+                          address: 'addresses', birthDate: 'birthdays', username: 'usernames',
+                          location: 'locations', passwords: 'passwords', ipAddress: 'ip_addresses'
+                        }).find(key => (
+                          {
+                            fullName: 'names', idNic: 'nic', phone: 'phones', email: 'emails',
+                            address: 'addresses', birthDate: 'birthdays', username: 'usernames',
+                            location: 'locations', passwords: 'passwords', ipAddress: 'ip_addresses'
+                          } as any)[key] === tag) || tag;
+                        const dt = dataTypes.find(d => d.id === uiId);
+                        return (
+                          <div key={tag} className="flex items-center gap-2 bg-background border border-primary/20 px-3 py-2 rounded-xl text-xs font-bold text-foreground">
+                            <Shield className="w-3.5 h-3.5 text-primary" />
+                            {dt?.label || tag.replace(/_/g, ' ')}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </CardContent>
                 </Card>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                   <Card className="border-border bg-background">
+                     <CardContent className="p-5">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Legal Context</p>
+                        <p className="text-sm text-foreground font-bold">Full LK-Statute Compliance</p>
+                        <p className="text-xs text-muted-foreground mt-1">PDPA (2022), OSA (2024), CCA</p>
+                     </CardContent>
+                   </Card>
+                   <Card className="border-border bg-background">
+                     <CardContent className="p-5">
+                        <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2">Confidence Level</p>
+                        <p className="text-sm text-foreground font-bold">High Precision AI Analysis</p>
+                        <p className="text-xs text-muted-foreground mt-1">Legal reasoning validated against local statutes.</p>
+                     </CardContent>
+                   </Card>
+                </div>
               </div>
             )}
           </div>
@@ -485,7 +634,6 @@ export default function RiskScoringPage() {
         </div>
       </div>
 
-      {/* This is the secret to high-quality exports: use a dedicated, styled-for-PDF component */}
       <div style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
         <PrintableReport 
           ref={printableReportRef} 

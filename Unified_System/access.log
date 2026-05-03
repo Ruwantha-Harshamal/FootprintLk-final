@@ -705,3 +705,7 @@
 127.0.0.1 - - [03/May/2026:11:57:09 +0530] "OPTIONS /api/risk/api/statistics HTTP/1.1" 200 0 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 127.0.0.1 - - [03/May/2026:11:57:09 +0530] "GET /api/risk/api/statistics HTTP/1.1" 200 8977 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
 127.0.0.1 - - [03/May/2026:11:57:09 +0530] "GET /api/risk/api/statistics HTTP/1.1" 200 8977 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:58:00 +0530] "OPTIONS /api/auth/usage/check-and-increment HTTP/1.1" 204 0 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:58:00 +0530] "POST /api/auth/usage/check-and-increment HTTP/1.1" 200 309 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:58:00 +0530] "OPTIONS /api/advisor/analyze HTTP/1.1" 200 2 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
+127.0.0.1 - - [03/May/2026:11:58:00 +0530] "POST /api/advisor/analyze HTTP/1.1" 404 22 "http://localhost:3000/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36"
