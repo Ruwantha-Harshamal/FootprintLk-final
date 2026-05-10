@@ -917,6 +917,114 @@
       "email": "user@000webhost.com",
       "username": null,
       "timestamp": "2026-05-04T00:54:29.742691"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "5081bcd2c580c54cf1ebc2d02b3b402aaacf617b99ed60677bb0c597d6fc1664",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": "ruwanthaharshamal6@gmail.com",
+      "username": null,
+      "timestamp": "2026-05-04T07:25:42.138008"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b5ebed0f043e027281418d42c5cafdd8dfdfffb3659575e84d68f5889676b9b2",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "user@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T07:30:07.040813"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b5ebed0f043e027281418d42c5cafdd8dfdfffb3659575e84d68f5889676b9b2",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "user@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T08:21:27.376574"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "fb29fd72670327f85fd569bd7adbf19069b51e41cb2d86e463c5560d6421c51f",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": null,
+      "username": "george_williams",
+      "timestamp": "2026-05-04T08:29:11.080268"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "79a4fb16190d4532bfc502ffffebefb44c3a69225ee22dfc0d09f6820d841cc8",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": null,
+      "username": null,
+      "timestamp": "2026-05-04T08:29:45.550237"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "7c1a4a2b459cbc7d44f61911feb1ebbaf456f93df6f15382f1f3d861f4061760",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "sanath.nanayakkara@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T08:30:05.334863"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "6aba8277a1436af60851b1dd2086dfa9225111e69c1b81172ccdd65e634ae957",
+      "results_found": 0,
+      "breaches_matched": 0,
+      "email": null,
+      "username": "dhanushkaweerasinghe",
+      "timestamp": "2026-05-04T08:31:08.819556"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "bea0acf900c318875bcb82a3fbe954a5d12142e02b59319d7bf958581d1aa1f6",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "chathurikabandara@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T08:31:57.033309"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "209be7ee6d7fda796d0578948911d740b1c07f103d8c4761b76c164a6e156f8e",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "sachithj70@8fit.com",
+      "username": null,
+      "timestamp": "2026-05-04T08:32:23.510170"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "cddd6779a7c6ccd5c016d236b381a854db1978f01b0b4331aeee401a53abb1c3",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "george_williams@8fit.com",
+      "username": null,
+      "timestamp": "2026-05-04T08:33:34.867381"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b5ebed0f043e027281418d42c5cafdd8dfdfffb3659575e84d68f5889676b9b2",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "user@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T09:26:14.477924"
+    },
+    {
+      "query_type": "personal_search",
+      "query_hash": "b5ebed0f043e027281418d42c5cafdd8dfdfffb3659575e84d68f5889676b9b2",
+      "results_found": 1,
+      "breaches_matched": 1,
+      "email": "user@000webhost.com",
+      "username": null,
+      "timestamp": "2026-05-04T09:38:42.489125"
     }
   ]
 }

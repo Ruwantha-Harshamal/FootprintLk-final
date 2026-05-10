@@ -3328,6 +3328,7 @@ async def platform_search(request: PlatformSearchRequest) -> PlatformSearchRespo
             search_id=search_id,
             identifier=request.identifier,
             transliterated_identifier=transliterated_identifier,
+            transliteration_variants=search_results.get("transliteration_variants", []),
             identifier_type=search_results.get("identifier_type", "unknown"),
             total_profiles_found=total_profiles,
             platform_results=search_results.get("platform_results", {}),

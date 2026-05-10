@@ -287,7 +287,7 @@ function AnalyzePage() {
         selected_profile_ids: Array.from(selectedProfiles.values()),
         analysis_options: analysisOptions,
         platform_results: searchResults.platform_results,
-        identifier: identifier
+        identifier: actualSearchIdentifier || identifier
       });
 
       analysisSucceeded = true;
@@ -369,7 +369,10 @@ function AnalyzePage() {
         {showTransliterationSelector && transliterationData && (
           <TransliterationSelector
             original={transliterationData.original}
-            variants={transliterationData.variants}
+            variants={[
+              ...(transliterationData.transliterations || []),
+              ...(transliterationData.variants || [])
+            ].filter((v, i, a) => a.indexOf(v) === i)}
             onSelect={handleTransliterationSelect}
             onCancel={handleTransliterationCancel}
           />
@@ -506,10 +509,10 @@ function AnalyzePage() {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={isSearching || isCheckingTransliteration}
+                disabled={isSearching || isCheckingTransliteration || showTransliterationSelector}
                 className={`
                   w-full py-4 rounded-xl font-semibold text-white transition-all duration-200
-                  ${(isSearching || isCheckingTransliteration)
+                  ${(isSearching || isCheckingTransliteration || showTransliterationSelector)
                     ? 'bg-slate-400 cursor-not-allowed' 
                     : 'bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl'
                   }

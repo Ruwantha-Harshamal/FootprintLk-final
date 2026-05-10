@@ -1791,6 +1791,7 @@ class OSINTOrchestrator:
             # Step 2: Handle Sinhala transliteration (Pre-processing)
             original_identifier = identifier
             transliterated_identifier = None
+            transliteration_variants = []
             search_identifier = identifier
             
             if identifier_type == "sinhala_name" or self._contains_sinhala(identifier):
@@ -1803,8 +1804,9 @@ class OSINTOrchestrator:
                     
                     if transliterations:
                         transliterated_identifier = transliterations[0]  # Use primary
+                        transliteration_variants = transliterations
                         search_identifier = transliterated_identifier
-                        logger.info(f"🇱🇰 Transliterated '{original_identifier}' → '{transliterated_identifier}'")
+                        logger.info(f"🇱🇰 Transliterated '{original_identifier}' → '{transliterated_identifier}' ({len(transliteration_variants)} variants)")
                     else:
                         logger.warning(f"Transliteration returned no results for '{identifier}'")
                 except Exception as e:
@@ -1911,6 +1913,7 @@ class OSINTOrchestrator:
             return {
                 "original_identifier": original_identifier,
                 "transliterated_identifier": transliterated_identifier,
+                "transliteration_variants": transliteration_variants,
                 "identifier_type": identifier_type,
                 "platform_results": platform_results,
                 "platforms_searched": platforms_searched,

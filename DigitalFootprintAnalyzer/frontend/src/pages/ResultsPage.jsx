@@ -306,10 +306,20 @@ function ResultsPage() {
             <div className="h-6 w-[1px] bg-slate-200 mx-1"></div>
             <h1 className="text-xl font-bold text-slate-900 flex items-center gap-3">
               Analysis Report
-              {searchTerm && (
-                <span className="px-3 py-1 bg-slate-100 text-slate-500 rounded-lg text-sm font-bold border border-slate-200">
-                  {searchTerm}
-                </span>
+              {(results?.identifier || searchIdentifier) && (
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 bg-blue-50 text-blue-600 rounded-lg text-sm font-bold border border-blue-100">
+                    {results?.identifier || searchIdentifier}
+                  </span>
+                  {results?.transliterated_identifier && results?.transliterated_identifier !== (results?.identifier || searchIdentifier) && (
+                    <div className="flex items-center gap-2">
+                      <ArrowRight className="w-4 h-4 text-slate-400" />
+                      <span className="px-3 py-1 bg-purple-50 text-purple-600 rounded-lg text-sm font-bold border border-purple-100">
+                        {results.transliterated_identifier}
+                      </span>
+                    </div>
+                  )}
+                </div>
               )}
               {scanType === 'deep' && <span className="text-purple-600 text-sm font-black uppercase tracking-widest">• Deep Scan</span>}
             </h1>
@@ -406,8 +416,7 @@ function ResultsPage() {
         {/* -----------------------------------------------------------------------
          * EXECUTIVE SUMMARY
          * ----------------------------------------------------------------------- */}
-        <div className="mb-8">{}
-          {/* Quick Stats - Exposure Summary (PII + Impersonation Risks) */}
+        <div className="mb-8">
           {/* Quick Stats - Exposure Summary (PII + Impersonation Risks) */}
           <div className="bg-white rounded-3xl shadow-2xl shadow-slate-100/50 border border-slate-100 p-8">
             <h2 className="text-xl font-bold text-slate-900 mb-8 tracking-tight">Exposure Summary</h2>
@@ -452,9 +461,6 @@ function ResultsPage() {
                 </div>
               );
             })()}
-          </div>
-
-
           </div>
         </div>
 
@@ -891,7 +897,6 @@ function ResultsPage() {
                       Enable Two-Factor Authentication (2FA) on all social accounts
                     </span>
                   </label>
-
                   <label className="flex items-start gap-3 p-3 hover:bg-slate-50 rounded-xl cursor-pointer">
                     <input type="checkbox" className="mt-1 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500" />
                     <span className="text-sm text-slate-700">

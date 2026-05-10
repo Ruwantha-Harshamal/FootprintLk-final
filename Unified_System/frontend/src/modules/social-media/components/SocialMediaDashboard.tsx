@@ -197,7 +197,13 @@ const InteractiveScanDashboard = ({ progress, isScanning, elapsedSeconds }: any)
 // --- Transliteration Selector (Cyber-Dark Edition) ---
 
 const TransliterationSelector = ({ original, variants, onSelect, onCancel }: any) => {
-  const [selectedVariant, setSelectedVariant] = useState(variants[0]);
+  const [selectedVariant, setSelectedVariant] = useState(variants[0] || "");
+
+  useEffect(() => {
+    if (variants && variants.length > 0) {
+      setSelectedVariant(variants[0]);
+    }
+  }, [variants]);
 
   return (
     <div className="max-w-2xl mx-auto pt-8 pb-24 px-4 animate-in fade-in zoom-in-95 duration-700">
@@ -412,7 +418,9 @@ export function SocialMediaDashboard() {
         });
 
         if (response.transliterated_identifier) {
-          const variants = response.transliteration_variants || [response.transliterated_identifier];
+          const variants = (response.transliteration_variants && response.transliteration_variants.length > 0)
+            ? response.transliteration_variants 
+            : [response.transliterated_identifier];
           setTransliterationVariants(variants);
           setStep('transliterating');
         } else {

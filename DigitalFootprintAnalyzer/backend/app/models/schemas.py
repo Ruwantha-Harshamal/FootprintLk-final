@@ -2703,6 +2703,14 @@ class SelectedProfileAnalysisResponse(BaseModel):
         ...,
         description="Original search ID"
     )
+    identifier: Optional[str] = Field(
+        None,
+        description="Original search identifier"
+    )
+    transliterated_identifier: Optional[str] = Field(
+        None,
+        description="Transliterated identifier used for analysis (if applicable)"
+    )
     selected_profiles: List[Dict[str, Any]] = Field(
         ...,
         description="Detailed information about analyzed profiles"

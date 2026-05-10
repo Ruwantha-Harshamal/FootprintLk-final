@@ -396,9 +396,10 @@ async def transliterate_name(request: dict) -> dict:
         
         return {
             "original": identifier,
-            "variants": variants,
-            "primary_variant": variants[0],
-            "is_sinhala": True
+            "is_sinhala": True,
+            "transliterations": [variants[0]] if variants else [],
+            "variants": variants[1:] if len(variants) > 1 else [],
+            "primary_variant": variants[0] if variants else identifier
         }
         
     except Exception as e:
@@ -3611,6 +3612,8 @@ async def analyze_selected_profiles(request: SelectedProfileAnalysisRequest) -> 
             success=True,
             analysis_id=analysis_id,
             search_id=request.search_id,
+            identifier=analysis_results.get("original_identifier") or request.identifier,
+            transliterated_identifier=analysis_results.get("transliterated_identifier") or (request.identifier if request.identifier != analysis_results.get("original_identifier") else None),
             selected_profiles=sanitized_selected_profiles,
             exposed_pii=converted_pii,
             impersonations=converted_imps,
