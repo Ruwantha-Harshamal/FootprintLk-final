@@ -218,7 +218,7 @@ def main():
     sample_texts = [
         "Contact John Doe at john.doe@email.com or 555-123-4567",
         "SSN: 123-45-6789, Credit Card: 4532-1234-5678-9010",
-        "API Key: sk_live_1234567890abcdefghijklmnop, password hash: 5f4dcc3b5aa765d61d8327deb882cf99",
+        "API Key: REDACTED_API_KEY_12345, password hash: 5f4dcc3b5aa765d61d8327deb882cf99",
         "Database dump contains 10,000 user records from New York",
     ]
     
